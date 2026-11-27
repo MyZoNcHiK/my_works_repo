@@ -21,7 +21,6 @@ icon.put('white', to=(10, 14, 22, 16))
 icon.put('white', to=(10, 19, 19, 21))
 root.iconphoto(True, icon)
 
-# Оформлення
 style = ttk.Style()
 style.theme_use('clam')
 style.configure('TFrame', background=PANEL)
@@ -40,7 +39,6 @@ style.configure('TButton', background=PANEL, foreground=FG, font=('Arial', 11, '
 style.map('TButton', background=[('active', ACCENT)], foreground=[('active', 'white')])
 style.configure('Vertical.TScrollbar', background=PANEL, troughcolor=BG, arrowcolor=FG)
 
-# Заголовок та дані користувача
 ttk.Label(root, text='ТЕСТ З TKINTER', style='Title.TLabel').pack(pady=(16, 4))
 ttk.Label(root, text='10 запитань • Віджети та їхні властивості', style='Subtitle.TLabel').pack(pady=(0, 12))
 
@@ -57,7 +55,6 @@ group_entry.grid(row=1, column=1, sticky=EW, pady=4)
 errmsg = StringVar()
 ttk.Label(root, textvariable=errmsg, style='Warning.TLabel', wraplength=550).pack(fill=X, padx=14)
 
-# Прокручування: Text + Scrollbar, як у лекції
 container = ttk.Frame(root, style='Page.TFrame')
 container.pack(fill=BOTH, expand=True, padx=14, pady=8)
 editor = Text(container, wrap='none', bg=BG, fg=FG, borderwidth=0,
@@ -67,17 +64,14 @@ editor['yscrollcommand'] = scrollbar.set
 scrollbar.pack(side=RIGHT, fill=Y)
 editor.pack(side=LEFT, fill=BOTH, expand=True)
 
-# Створення блоків питань усередині Text
 sections = []
 
 def resize_sections(event):
-    # 6 пікселів — зовнішні відступи, 2 — внутрішні відступи Text.
     for section in sections:
         section.columnconfigure(0, minsize=max(1, event.width - 8))
 
 editor.bind('<Configure>', resize_sections)
 
-# window_create додає віджет у текстове поле.
 def create_section(title, hint):
     section = ttk.Frame(editor)
     section.columnconfigure(0, weight=1)
@@ -90,13 +84,11 @@ def create_section(title, hint):
     editor.insert(END, '\n')
     return frame
 
-# Radiobutton: одна змінна на групу перемикачів
 q1 = IntVar(value=0)
 q2 = IntVar(value=0)
 q5 = IntVar(value=0)
 q8 = IntVar(value=0)
 
-# Checkbutton: окрема змінна для кожного прапорця
 q3 = [IntVar(value=0) for i in range(4)]
 q6 = [IntVar(value=0) for i in range(4)]
 q9 = [IntVar(value=0) for i in range(4)]
@@ -115,8 +107,6 @@ frame = create_section('3. Які віджети призначені для в�
 for i, text in enumerate(['Entry', 'Text', 'Label', 'Scrollbar']):
     ttk.Checkbutton(frame, text=text, variable=q3[i], onvalue=1, offvalue=0).pack(**position)
 
-# Валідація Entry за прикладом із лекції
-# Дозволяємо латинські літери та підкреслення; порожній рядок потрібен для очищення.
 def is_valid(newval):
     result = re.fullmatch(r'[a-zA-Z_]*', newval) is not None
     if not result:
@@ -155,10 +145,8 @@ frame = create_section('10. Яке значення validate перевіряє 
 entry10 = ttk.Entry(frame, validate='key', validatecommand=check, width=35)
 entry10.pack(anchor=W, pady=5)
 
-# Забороняємо редагування самого Text, але вкладені віджети працюють.
 editor['state'] = DISABLED
 
-# Перевірка та підрахунок результату
 def calculate():
     surname = surname_entry.get().strip()
     group = group_entry.get().strip()
