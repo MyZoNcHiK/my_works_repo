@@ -1,484 +1,220 @@
-import tkinter as tk
+from tkinter import *
 from tkinter import ttk, messagebox
 
-root = tk.Tk()
-root.title("Назарук, ЛР 3.4, завдання 1")
-root.geometry("600x850")
-root.resizable(False, False)
-root.configure(bg="#20242D")
+root = Tk()
+root.title('Назарук, ЛР 3.4, завдання 1')
+root.geometry('650x850')
+root.minsize(600, 500)
 
-icon = tk.PhotoImage(width=32, height=32)
-icon.put("#20242D", to=(0, 0, 32, 32))
-icon.put("#FF5555", to=(6, 5, 26, 27))
-icon.put("#FFFFFF", to=(10, 9, 22, 11))
-icon.put("#FFFFFF", to=(10, 14, 22, 16))
-icon.put("#FFFFFF", to=(10, 19, 19, 21))
+BG = '#171616'
+PANEL = '#232020'
+ACCENT = '#FF5555'
+FG = '#F1F1F1'
+MUTED = '#B8BEC9'
+root.configure(bg=BG)
+
+icon = PhotoImage(width=32, height=32)
+icon.put(BG, to=(0, 0, 32, 32))
+icon.put(ACCENT, to=(6, 5, 26, 27))
+icon.put('white', to=(10, 9, 22, 11))
+icon.put('white', to=(10, 14, 22, 16))
+icon.put('white', to=(10, 19, 19, 21))
 root.iconphoto(True, icon)
 
-BG = "#20242D"
-PANEL = "#2B303B"
-ACCENT = "#FF5555"
-FG = "#F1F1F1"
-MUTED = "#B8BEC9"
-
+# Оформлення
 style = ttk.Style()
-style.theme_use("clam")
+style.theme_use('clam')
+style.configure('TFrame', background=PANEL)
+style.configure('Page.TFrame', background=BG)
+style.configure('TLabel', background=PANEL, foreground=FG, font=('Arial', 11))
+style.configure('Title.TLabel', background=BG, foreground=ACCENT, font=('Arial', 20, 'bold'))
+style.configure('Subtitle.TLabel', background=BG, foreground=MUTED, font=('Arial', 10))
+style.configure('Question.TLabel', foreground=ACCENT, font=('Arial', 11, 'bold'))
+style.configure('Warning.TLabel', background=BG, foreground=ACCENT, font=('Arial', 10, 'bold'))
+style.configure('TRadiobutton', background=PANEL, foreground=FG, font=('Arial', 11))
+style.configure('TCheckbutton', background=PANEL, foreground=FG, font=('Arial', 11))
+for name in ['TRadiobutton', 'TCheckbutton']:
+    style.map(name, background=[('active', PANEL)], foreground=[('active', ACCENT)])
+style.configure('TEntry', fieldbackground=BG, foreground=FG, insertcolor=FG, padding=6, font=('Arial', 11))
+style.configure('TButton', background=PANEL, foreground=FG, font=('Arial', 11, 'bold'), padding=10)
+style.map('TButton', background=[('active', ACCENT)], foreground=[('active', 'white')])
+style.configure('Vertical.TScrollbar', background=PANEL, troughcolor=BG, arrowcolor=FG)
 
-style.configure(
-    "Custom.TRadiobutton",
-    background=PANEL,
-    foreground=FG,
-    font=("Segoe UI", 10)
-)
+# Заголовок та дані користувача
+ttk.Label(root, text='ТЕСТ З TKINTER', style='Title.TLabel').pack(pady=(16, 4))
+ttk.Label(root, text='10 запитань • Віджети та їхні властивості', style='Subtitle.TLabel').pack(pady=(0, 12))
 
-style.map(
-    "Custom.TRadiobutton",
-    background=[("active", PANEL)],
-    foreground=[("active", ACCENT)]
-)
+identity = ttk.Frame(root, padding=12)
+identity.pack(fill=X, padx=14, pady=(0, 8))
+identity.columnconfigure(1, weight=1)
+ttk.Label(identity, text='Прізвище:').grid(row=0, column=0, sticky=W, padx=(0, 12), pady=4)
+surname_entry = ttk.Entry(identity, font=('Arial', 11))
+surname_entry.grid(row=0, column=1, sticky=EW, pady=4)
+ttk.Label(identity, text='Група:').grid(row=1, column=0, sticky=W, pady=4)
+group_entry = ttk.Entry(identity, font=('Arial', 11))
+group_entry.grid(row=1, column=1, sticky=EW, pady=4)
 
-style.configure(
-    "Custom.TCheckbutton",
-    background=PANEL,
-    foreground=FG,
-    font=("Segoe UI", 10)
-)
+errmsg = StringVar()
+ttk.Label(root, textvariable=errmsg, style='Warning.TLabel', wraplength=550).pack(fill=X, padx=14)
 
-style.map(
-    "Custom.TCheckbutton",
-    background=[("active", PANEL)],
-    foreground=[("active", ACCENT)]
-)
+# Прокручування: Text + Scrollbar, як у лекції
+container = ttk.Frame(root, style='Page.TFrame')
+container.pack(fill=BOTH, expand=True, padx=14, pady=8)
+editor = Text(container, wrap='none', bg=BG, fg=FG, borderwidth=0,
+              highlightthickness=0, cursor='arrow', width=1, height=1)
+scrollbar = ttk.Scrollbar(container, orient='vertical', command=editor.yview)
+editor['yscrollcommand'] = scrollbar.set
+scrollbar.pack(side=RIGHT, fill=Y)
+editor.pack(side=LEFT, fill=BOTH, expand=True)
 
-style.configure(
-    "Custom.TButton",
-    font=("Segoe UI", 10, "bold"),
-    background=PANEL,
-    foreground=FG,
-    padding=9,
-    borderwidth=0
-)
+# Створення блоків питань усередині Text
+sections = []
 
-style.map(
-    "Custom.TButton",
-    background=[("active", ACCENT)],
-    foreground=[("active", "white")]
-)
+def resize_sections(event):
+    # 6 пікселів — зовнішні відступи, 2 — внутрішні відступи Text.
+    for section in sections:
+        section.columnconfigure(0, minsize=max(1, event.width - 8))
 
-style.configure(
-    "Vertical.TScrollbar",
-    background=PANEL,
-    troughcolor=BG,
-    borderwidth=0,
-    arrowcolor=FG
-)
+editor.bind('<Configure>', resize_sections)
 
-header = tk.Label(
-    root,
-    text="ТЕСТ З ОСНОВ PYTHON",
-    font=("Segoe UI", 19, "bold"),
-    bg=BG,
-    fg=ACCENT,
-    pady=15
-)
-header.pack()
-
-subtitle = tk.Label(
-    root,
-    text="Перевір свої знання програмування",
-    font=("Segoe UI", 10),
-    bg=BG,
-    fg=MUTED
-)
-subtitle.pack(pady=(0, 12))
-
-container = tk.Frame(root, bg=BG)
-container.pack(fill="both", expand=True, padx=12, pady=(0, 12))
-
-canvas = tk.Canvas(
-    container,
-    bg=BG,
-    highlightthickness=0
-)
-
-scrollbar = ttk.Scrollbar(
-    container,
-    orient="vertical",
-    command=canvas.yview,
-    style="Vertical.TScrollbar"
-)
-
-canvas.configure(yscrollcommand=scrollbar.set)
-
-scrollbar.pack(side="right", fill="y")
-canvas.pack(side="left", fill="both", expand=True)
-
-content = tk.Frame(canvas, bg=BG)
-
-window_id = canvas.create_window(
-    (0, 0),
-    window=content,
-    anchor="nw"
-)
-
-def update_scroll(event=None):
-    canvas.configure(scrollregion=canvas.bbox("all"))
-
-def resize_content(event):
-    canvas.itemconfigure(window_id, width=event.width)
-
-content.bind("<Configure>", update_scroll)
-canvas.bind("<Configure>", resize_content)
-
-def mouse_scroll(event):
-    canvas.yview_scroll(int(-1 * (event.delta / 120)), "units")
-
-canvas.bind_all("<MouseWheel>", mouse_scroll)
-
-def create_section(title):
-    frame = tk.Frame(
-        content,
-        bg=PANEL,
-        padx=15,
-        pady=12
-    )
-    frame.pack(fill="x", pady=6)
-
-    tk.Label(
-        frame,
-        text=title,
-        font=("Segoe UI", 11, "bold"),
-        bg=PANEL,
-        fg=ACCENT,
-        anchor="w",
-        wraplength=480,
-        justify="left"
-    ).pack(fill="x", pady=(0, 8))
-
+# window_create додає віджет у текстове поле.
+def create_section(title, hint):
+    section = ttk.Frame(editor)
+    section.columnconfigure(0, weight=1)
+    frame = ttk.Frame(section, padding=12)
+    frame.grid(row=0, column=0, sticky=EW)
+    sections.append(section)
+    ttk.Label(frame, text=title, style='Question.TLabel', wraplength=500).pack(anchor=W, pady=(0, 5))
+    ttk.Label(frame, text=hint, foreground=MUTED, font=('Arial', 9)).pack(anchor=W, pady=(0, 5))
+    editor.window_create(END, window=section, padx=3, pady=4)
+    editor.insert(END, '\n')
     return frame
 
-identity = create_section("ІНФОРМАЦІЯ ПРО КОРИСТУВАЧА")
+# Radiobutton: одна змінна на групу перемикачів
+q1 = IntVar(value=0)
+q2 = IntVar(value=0)
+q5 = IntVar(value=0)
+q8 = IntVar(value=0)
 
-tk.Label(
-    identity,
-    text="Прізвище:",
-    font=("Segoe UI", 10),
-    bg=PANEL,
-    fg=FG
-).pack(anchor="w")
+# Checkbutton: окрема змінна для кожного прапорця
+q3 = [IntVar(value=0) for i in range(4)]
+q6 = [IntVar(value=0) for i in range(4)]
+q9 = [IntVar(value=0) for i in range(4)]
 
-surname_entry = tk.Entry(
-    identity,
-    font=("Segoe UI", 11),
-    bg=BG,
-    fg=FG,
-    insertbackground=FG,
-    relief="flat"
-)
-surname_entry.pack(fill="x", ipady=6, pady=(3, 10))
+position = {'anchor': W, 'pady': 3, 'padx': 4}
 
-tk.Label(
-    identity,
-    text="Група:",
-    font=("Segoe UI", 10),
-    bg=PANEL,
-    fg=FG
-).pack(anchor="w")
+frame = create_section('1. Який віджет виводить статичний текст?', 'Одна правильна відповідь')
+for value, text in enumerate(['Label', 'Entry', 'Scrollbar', 'Frame'], 1):
+    ttk.Radiobutton(frame, text=text, variable=q1, value=value).pack(**position)
 
-group_entry = tk.Entry(
-    identity,
-    font=("Segoe UI", 11),
-    bg=BG,
-    fg=FG,
-    insertbackground=FG,
-    relief="flat"
-)
-group_entry.pack(fill="x", ipady=6, pady=(3, 5))
+frame = create_section('2. Для чого використовується Frame?', 'Одна правильна відповідь')
+for value, text in enumerate(['Для введення тексту', 'Для групування віджетів', 'Для прокручування', 'Для вибору відповіді'], 1):
+    ttk.Radiobutton(frame, text=text, variable=q2, value=value).pack(**position)
 
-warning = tk.Label(
-    identity,
-    text="",
-    font=("Segoe UI", 9, "bold"),
-    bg=PANEL,
-    fg=ACCENT
-)
-warning.pack(anchor="w", pady=(5, 0))
+frame = create_section('3. Які віджети призначені для введення тексту?', 'Декілька правильних відповідей')
+for i, text in enumerate(['Entry', 'Text', 'Label', 'Scrollbar']):
+    ttk.Checkbutton(frame, text=text, variable=q3[i], onvalue=1, offvalue=0).pack(**position)
 
-q1 = tk.IntVar(value=0)
-q2 = tk.IntVar(value=0)
-q3 = [tk.BooleanVar(value=False) for _ in range(4)]
-q4 = tk.StringVar()
-q5 = tk.IntVar(value=0)
-q6 = [tk.BooleanVar(value=False) for _ in range(4)]
-q7 = tk.StringVar()
-q8 = tk.IntVar(value=0)
-q9 = [tk.BooleanVar(value=False) for _ in range(4)]
-q10 = tk.StringVar()
+# Валідація Entry за прикладом із лекції
+# Дозволяємо латинські літери та підкреслення; порожній рядок потрібен для очищення.
+def is_valid(newval):
+    result = re.fullmatch(r'[a-zA-Z_]*', newval) is not None
+    if not result:
+        errmsg.set('У текстових відповідях використовуйте латинські літери або _.')
+    else:
+        errmsg.set('')
+    return result
 
-frame = create_section("1. Яке розширення мають файли Python?")
+check = (root.register(is_valid), '%P')
 
-for value, text in [
-    (1, ".py"),
-    (2, ".html"),
-    (3, ".exe"),
-    (4, ".css")
-]:
-    ttk.Radiobutton(
-        frame,
-        text=text,
-        variable=q1,
-        value=value,
-        style="Custom.TRadiobutton"
-    ).pack(anchor="w", pady=2)
+frame = create_section('4. Який метод Entry повертає введений текст?', 'Введіть назву методу без дужок')
+entry4 = ttk.Entry(frame, validate='key', validatecommand=check, width=35)
+entry4.pack(anchor=W, pady=5)
 
-frame = create_section("2. Яка функція використовується для визначення довжини рядка?")
+frame = create_section('5. Який параметр Radiobutton задає його значення?', 'Одна правильна відповідь')
+for value, text in enumerate(['text', 'command', 'value', 'padding'], 1):
+    ttk.Radiobutton(frame, text=text, variable=q5, value=value).pack(**position)
 
-for value, text in [
-    (1, "size()"),
-    (2, "len()"),
-    (3, "count()"),
-    (4, "length()")
-]:
-    ttk.Radiobutton(
-        frame,
-        text=text,
-        variable=q2,
-        value=value,
-        style="Custom.TRadiobutton"
-    ).pack(anchor="w", pady=2)
+frame = create_section('6. Які методи Text змінюють його вміст?', 'Декілька правильних відповідей')
+for i, text in enumerate(['insert()', 'delete()', 'replace()', 'get()']):
+    ttk.Checkbutton(frame, text=text, variable=q6[i], onvalue=1, offvalue=0).pack(**position)
 
-frame = create_section("3. Які з наведених типів даних існують у Python? (Декілька правильних)")
+frame = create_section('7. Який параметр Scrollbar визначає напрямок прокручування?', 'Введіть назву параметра')
+entry7 = ttk.Entry(frame, validate='key', validatecommand=check, width=35)
+entry7.pack(anchor=W, pady=5)
 
-options = ["int", "str", "float", "number"]
+frame = create_section('8. Який віджет дозволяє вибрати кілька незалежних варіантів?', 'Одна правильна відповідь')
+for value, text in enumerate(['Radiobutton', 'Label', 'Checkbutton', 'Frame'], 1):
+    ttk.Radiobutton(frame, text=text, variable=q8, value=value).pack(**position)
 
-for i, text in enumerate(options):
-    ttk.Checkbutton(
-        frame,
-        text=text,
-        variable=q3[i],
-        style="Custom.TCheckbutton"
-    ).pack(anchor="w", pady=2)
+frame = create_section('9. Які значення може приймати параметр wrap віджета Text?', 'Декілька правильних відповідей')
+for i, text in enumerate(['none', 'char', 'word', 'line']):
+    ttk.Checkbutton(frame, text=text, variable=q9[i], onvalue=1, offvalue=0).pack(**position)
 
-frame = create_section("4. Яким ключовим словом оголошується функція в Python?")
+frame = create_section('10. Яке значення validate перевіряє Entry під час введення?', 'Введіть значення параметра')
+entry10 = ttk.Entry(frame, validate='key', validatecommand=check, width=35)
+entry10.pack(anchor=W, pady=5)
 
-tk.Label(
-    frame,
-    text="Введіть відповідь:",
-    font=("Segoe UI", 10),
-    bg=PANEL,
-    fg=FG
-).pack(anchor="w")
+# Забороняємо редагування самого Text, але вкладені віджети працюють.
+editor['state'] = DISABLED
 
-entry4 = tk.Entry(
-    frame,
-    textvariable=q4,
-    font=("Segoe UI", 11),
-    bg=BG,
-    fg=FG,
-    insertbackground=FG,
-    relief="flat"
-)
-entry4.pack(fill="x", ipady=5, pady=5)
-
-frame = create_section("5. Який тип даних є змінюваним (mutable)?")
-
-for value, text in [
-    (1, "Кортеж (tuple)"),
-    (2, "Рядок (str)"),
-    (3, "Список (list)"),
-    (4, "Ціле число (int)")
-]:
-    ttk.Radiobutton(
-        frame,
-        text=text,
-        variable=q5,
-        value=value,
-        style="Custom.TRadiobutton"
-    ).pack(anchor="w", pady=2)
-
-frame = create_section("6. Які конструкції використовуються для створення циклів? (Декілька правильних)")
-
-options = ["for", "while", "if", "def"]
-
-for i, text in enumerate(options):
-    ttk.Checkbutton(
-        frame,
-        text=text,
-        variable=q6[i],
-        style="Custom.TCheckbutton"
-    ).pack(anchor="w", pady=2)
-
-frame = create_section("7. Який оператор використовується для порівняння на рівність?")
-
-tk.Label(
-    frame,
-    text="Введіть оператор:",
-    font=("Segoe UI", 10),
-    bg=PANEL,
-    fg=FG
-).pack(anchor="w")
-
-entry7 = tk.Entry(
-    frame,
-    textvariable=q7,
-    font=("Segoe UI", 11),
-    bg=BG,
-    fg=FG,
-    insertbackground=FG,
-    relief="flat"
-)
-entry7.pack(fill="x", ipady=5, pady=5)
-
-frame = create_section("8. Яка структура даних зберігає інформацію у форматі ключ-значення?")
-
-for value, text in [
-    (1, "list"),
-    (2, "tuple"),
-    (3, "dict"),
-    (4, "set")
-]:
-    ttk.Radiobutton(
-        frame,
-        text=text,
-        variable=q8,
-        value=value,
-        style="Custom.TRadiobutton"
-    ).pack(anchor="w", pady=2)
-
-frame = create_section("9. Які з наведених модулів належать до стандартної бібліотеки Python? (Декілька правильних)")
-
-options = ["math", "random", "Tkinter", "pygame"]
-
-for i, text in enumerate(options):
-    ttk.Checkbutton(
-        frame,
-        text=text,
-        variable=q9[i],
-        style="Custom.TCheckbutton"
-    ).pack(anchor="w", pady=2)
-
-frame = create_section('10. Який результат поверне вираз len("Python")?')
-
-tk.Label(
-    frame,
-    text="Введіть число:",
-    font=("Segoe UI", 10),
-    bg=PANEL,
-    fg=FG
-).pack(anchor="w")
-
-entry10 = tk.Entry(
-    frame,
-    textvariable=q10,
-    font=("Segoe UI", 11),
-    bg=BG,
-    fg=FG,
-    insertbackground=FG,
-    relief="flat"
-)
-entry10.pack(fill="x", ipady=5, pady=5)
-
+# Перевірка та підрахунок результату
 def calculate():
     surname = surname_entry.get().strip()
     group = group_entry.get().strip()
-
     if not surname or not group:
-        warning.config(
-            text="Заповніть прізвище та групу!"
-        )
-        canvas.yview_moveto(0)
+        errmsg.set('Заповніть прізвище та групу!')
+        if not surname:
+            surname_entry.focus()
+        else:
+            group_entry.focus()
         return
 
-    warning.config(text="")
-
+    errmsg.set('')
     score = 0
-
     if q1.get() == 1:
         score += 1
-
     if q2.get() == 2:
         score += 1
-
-    if [v.get() for v in q3] == [True, True, True, False]:
+    if [v.get() for v in q3] == [1, 1, 0, 0]:
         score += 1
-
-    if q4.get().strip().lower() == "def":
+    if entry4.get().strip() == 'get':
         score += 1
-
     if q5.get() == 3:
         score += 1
-
-    if [v.get() for v in q6] == [True, True, False, False]:
+    if [v.get() for v in q6] == [1, 1, 1, 0]:
         score += 1
-
-    if q7.get().strip() == "==":
+    if entry7.get().strip() == 'orient':
         score += 1
-
     if q8.get() == 3:
         score += 1
-
-    if [v.get() for v in q9] == [True, True, True, False]:
+    if [v.get() for v in q9] == [1, 1, 1, 0]:
+        score += 1
+    if entry10.get().strip() == 'key':
         score += 1
 
-    if q10.get().strip() == "6":
-        score += 1
+    messagebox.showinfo('Результат тесту',
+        f'Користувач: {surname}\nГрупа: {group}\n\n'
+        f'Ваш результат: {score} / 10 балів\n'
+        f'Правильних відповідей: {score}', parent=root)
 
-    messagebox.showinfo(
-        "Результат тесту",
-        f"Користувач: {surname}\n"
-        f"Група: {group}\n\n"
-        f"Ваш результат: {score} / 10 балів\n"
-        f"Правильних відповідей: {score}"
-    )
 
 def clear_answers():
-    q1.set(0)
-    q2.set(0)
+    for variable in [q1, q2, q5, q8]:
+        variable.set(0)
+    for variable in q3 + q6 + q9:
+        variable.set(0)
+    for entry in [entry4, entry7, entry10]:
+        entry.delete(0, END)
+    errmsg.set('')
+    editor.yview_moveto(0)
 
-    for variable in q3:
-        variable.set(False)
+buttons = ttk.Frame(root, style='Page.TFrame')
+buttons.pack(fill=X, padx=14, pady=(0, 8))
+ttk.Button(buttons, text='Відправити результат', command=calculate).pack(side=LEFT, fill=X, expand=True, padx=(0, 4))
+ttk.Button(buttons, text='Очистити відповіді', command=clear_answers).pack(side=LEFT, fill=X, expand=True, padx=(4, 0))
+ttk.Label(root, text='НАЗАРУК МАКСИМ | ЛАБОРАТОРНА 3.4', style='Subtitle.TLabel').pack(pady=(0, 10))
 
-    q4.set("")
-    q5.set(0)
-
-    for variable in q6:
-        variable.set(False)
-
-    q7.set("")
-    q8.set(0)
-
-    for variable in q9:
-        variable.set(False)
-
-    q10.set("")
-    warning.config(text="")
-    canvas.yview_moveto(0)
-
-buttons = tk.Frame(content, bg=BG)
-buttons.pack(fill="x", pady=15)
-
-ttk.Button(
-    buttons,
-    text="Відправити результат",
-    command=calculate,
-    style="Custom.TButton"
-).pack(fill="x", pady=5)
-
-ttk.Button(
-    buttons,
-    text="Очистити відповіді",
-    command=clear_answers,
-    style="Custom.TButton"
-).pack(fill="x", pady=5)
-
-tk.Label(
-    content,
-    text="НАЗАРУК МАКСИМ | ЛАБОРАТОРНА 3.4",
-    font=("Segoe UI", 9),
-    bg=BG,
-    fg=MUTED,
-    pady=10
-).pack()
-
+surname_entry.focus()
 root.mainloop()
 
