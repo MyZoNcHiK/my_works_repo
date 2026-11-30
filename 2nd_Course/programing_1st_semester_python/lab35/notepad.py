@@ -1,6 +1,5 @@
 from tkinter import *
 from tkinter import ttk, messagebox, filedialog, colorchooser
-import re
 
 BG = '#171616'
 PANEL = '#232020'
@@ -64,7 +63,8 @@ body.rowconfigure(0, weight=1)
 editor = Text(body, bg=PANEL, fg=FG, insertbackground=ACCENT,
               selectbackground=ACCENT, selectforeground=BG,
               font=('Arial', 13), wrap='word', undo=True,
-              relief=FLAT, highlightthickness=0, padx=18, pady=16)
+              relief=FLAT, highlightthickness=0, padx=18, pady=16,
+              exportselection=False)
 editor.grid(row=0, column=0, sticky=NSEW)
 ys = ttk.Scrollbar(body, orient='vertical', command=editor.yview)
 ys.grid(row=0, column=1, sticky=NS)
@@ -133,6 +133,9 @@ def load_text(text, path):
     global filepath, saved_text
     editor.delete('1.0', END)
     editor.insert('1.0', text)
+    for tag in editor.tag_names():
+        if tag.startswith('color_'):
+            editor.tag_remove(tag, '1.0', END)
     editor.edit_reset()
     editor.edit_modified(False)
     filepath = path
@@ -248,10 +251,27 @@ def select_font():
     root.tk.call('tk', 'fontchooser', 'show')
 
 
+def paint_text():
+    if not editor.tag_ranges('sel'):
+        messagebox.showwarning('Фарбування', 'Спочатку виділіть текст.', parent=root)
+        return
+    start = editor.index('sel.first')
+    end = editor.index('sel.last')
+    color = colorchooser.askcolor(title='Виберіть колір тексту', parent=root)[1]
+    if color:
+        for tag in editor.tag_names():
+            if tag.startswith('color_'):
+                editor.tag_remove(tag, start, end)
+        tag = 'color_' + color
+        editor.tag_configure(tag, foreground=color)
+        editor.tag_add(tag, start, end)
+        editor.tag_remove('sel', '1.0', END)
+        editor.focus()
+        status.set('Колір тексту змінено')
+
+
 def select_color():
-    result = colorchooser.askcolor(initialcolor=editor['fg'], parent=root)
-    if result[1]:
-        editor['fg'] = result[1]
+    paint_text()
 
 
 def change_wrap():
@@ -301,43 +321,22 @@ def find_replace():
         if not word:
             messagebox.showwarning('Заміна', 'Введіть текст для пошуку.', parent=window)
             return
-        text = get_text()
-        count = text.count(word)
-        if count:
-            editor.replace('1.0', 'end-1c', text.replace(word, replace_entry.get()))
+        replacement = replace_entry.get()
+        count = 0
+        index = '1.0'
+        # Замінюємо окремі збіги, щоб не втрачати кольори решти тексту.
+        while True:
+            index = editor.search(word, index, stopindex=END)
+            if not index:
+                break
+            editor.replace(index, f'{index}+{len(word)}c', replacement)
+            index = editor.index(f'{index}+{len(replacement)}c')
+            count += 1
         messagebox.showinfo('Заміна', f'Кількість замін: {count}', parent=window)
 
     ttk.Button(frame, text='Знайти далі', command=find_text).pack(side=LEFT, padx=(0, 6))
     ttk.Button(frame, text='Замінити всі', command=replace_all).pack(side=LEFT)
     search_entry.focus()
-
-
-def analyze_text():
-    words = re.findall(r"[^\W\d_]+(?:[’'ʼ-][^\W\d_]+)*", get_text().lower())
-    if not words:
-        messagebox.showwarning('Аналіз', 'Документ не містить слів.', parent=root)
-        return
-    counts = {}
-    for word in words:
-        counts[word] = counts.get(word, 0) + 1
-    ranking = sorted(counts, key=counts.get, reverse=True)
-    window = create_window('Блокнот — аналіз тексту', '460x450')
-    frame = ttk.Frame(window, padding=18)
-    frame.pack(fill=BOTH, expand=True)
-    ttk.Label(frame, text='АНАЛІЗ ТЕКСТУ', style='Title.TLabel').pack(anchor=W)
-    ttk.Label(frame, text=f'Слів: {len(words)}   |   Унікальних: {len(counts)}').pack(anchor=W, pady=(12, 4))
-    ttk.Label(frame, text=f'Час читання: приблизно {len(words) / 200:.1f} хв', style='Muted.TLabel').pack(anchor=W)
-    ttk.Label(frame, text='Найчастіші слова').pack(anchor=W, pady=(16, 5))
-    panel = ttk.Frame(frame)
-    panel.pack(fill=BOTH, expand=True)
-    listing = Listbox(panel, bg=BG, fg=FG, font=('Arial', 12), selectbackground=ACCENT, selectforeground=BG, relief=FLAT, highlightthickness=0)
-    scroll = ttk.Scrollbar(panel, orient='vertical', command=listing.yview)
-    listing['yscrollcommand'] = scroll.set
-    scroll.pack(side=RIGHT, fill=Y)
-    listing.pack(side=LEFT, fill=BOTH, expand=True)
-    for word in ranking[:30]:
-        listing.insert(END, f'{word} — {counts[word]}')
-    ttk.Button(frame, text='Закрити', command=window.destroy).pack(fill=X, pady=(10, 0))
 
 
 def about_program():
@@ -380,14 +379,14 @@ format_menu.add_checkbutton(label='Перенесення слів', variable=wr
 main_menu.add_cascade(label='Формат', menu=format_menu)
 
 tools_menu = Menu(main_menu, **menu_options)
-tools_menu.add_command(label='Аналіз тексту', command=analyze_text)
+tools_menu.add_command(label='Фарбування тексту', command=paint_text)
 main_menu.add_cascade(label='Інструменти', menu=tools_menu)
 help_menu = Menu(main_menu, **menu_options)
 help_menu.add_command(label='Про програму', command=about_program)
 main_menu.add_cascade(label='Довідка', menu=help_menu)
 root.config(menu=main_menu)
 
-for label, command in [('Новий', new_file), ('Відкрити', open_file), ('Зберегти', save_file), ('Шрифт', select_font), ('Пошук', find_replace), ('Аналіз', analyze_text)]:
+for label, command in [('Новий', new_file), ('Відкрити', open_file), ('Зберегти', save_file), ('Шрифт', select_font), ('Пошук', find_replace), ('Колір', paint_text)]:
     ttk.Button(toolbar, text=label, command=command).pack(side=LEFT, padx=3)
 
 
