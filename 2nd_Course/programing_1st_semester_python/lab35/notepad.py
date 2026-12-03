@@ -1,3 +1,4 @@
+import time
 from tkinter import *
 from tkinter import ttk, messagebox, filedialog, colorchooser
 
@@ -47,6 +48,50 @@ header.pack(fill=X)
 ttk.Label(header, text='Блокнот', style='Title.TLabel').pack(side=LEFT)
 ttk.Label(header, textvariable=filename, style='Muted.TLabel').pack(side=RIGHT)
 
+STREAK_TIMEOUT = 2.5
+streak = 0
+last_typed = 0.0
+streak_view = Canvas(header, width=126, height=46, bg=PANEL,
+                     highlightthickness=0)
+streak_view.pack(side=RIGHT, padx=(0, 22))
+
+
+def fade_color(color, amount):
+    a = tuple(int(PANEL[i:i+2], 16) for i in (1, 3, 5))
+    b = tuple(int(color[i:i+2], 16) for i in (1, 3, 5))
+    return '#%02x%02x%02x' % tuple(round(x + (y-x)*amount) for x, y in zip(a, b))
+
+
+def draw_streak():
+    global streak
+    remaining = max(0.0, 1 - (time.monotonic() - last_typed) / STREAK_TIMEOUT)
+    if remaining == 0:
+        streak = 0
+    streak_view.delete('all')
+    if streak:
+        color = fade_color(ACCENT, remaining ** 0.6)
+        streak_view.create_text(63, 18, text=f'×{streak}', fill=color,
+                                font=('Arial', 20, 'bold'))
+        streak_view.create_rectangle(8, 37, 118, 41, fill=fade_color(MUTED, .15), outline='')
+        streak_view.create_rectangle(8, 37, 8 + 110 * remaining, 41,
+                                     fill=color, outline='')
+
+
+def tick_streak():
+    draw_streak()
+    root.after(40, tick_streak)
+
+
+def track_typing(event):
+    global streak, last_typed
+    if not event.char or not event.char.isprintable() or event.state & 0x4:
+        return
+    now = time.monotonic()
+    streak = streak + 1 if now - last_typed < STREAK_TIMEOUT else 1
+    last_typed = now
+    draw_streak()
+
+
 toolbar = ttk.Frame(root, padding=(10, 5))
 toolbar.pack(fill=X, pady=(1, 8))
 
@@ -68,10 +113,7 @@ editor = Text(body, bg=PANEL, fg=FG, insertbackground=ACCENT,
 editor.grid(row=0, column=0, sticky=NSEW)
 ys = ttk.Scrollbar(body, orient='vertical', command=editor.yview)
 ys.grid(row=0, column=1, sticky=NS)
-xs = ttk.Scrollbar(body, orient='horizontal', command=editor.xview)
-xs.grid(row=1, column=0, sticky=EW)
 editor['yscrollcommand'] = ys.set
-editor['xscrollcommand'] = xs.set
 
 
 def get_text():
@@ -130,7 +172,10 @@ def confirm_changes():
 
 
 def load_text(text, path):
-    global filepath, saved_text
+    global filepath, saved_text, streak, last_typed
+    streak = 0
+    last_typed = 0.0
+    draw_streak()
     editor.delete('1.0', END)
     editor.insert('1.0', text)
     for tag in editor.tag_names():
@@ -403,6 +448,8 @@ for key, function in [('a', select_all), ('c', copy_text), ('v', paste_text), ('
     editor.bind('<Control-' + key + '>', shortcut(function))
 
 editor.bind('<<Modified>>', modified)
+editor.bind('<KeyPress>', track_typing, add='+')
+tick_streak()
 root.protocol('WM_DELETE_WINDOW', close_program)
 update_status()
 editor.focus()
