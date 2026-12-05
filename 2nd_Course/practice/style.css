@@ -18,8 +18,133 @@ body {
     align-items: center;
 }
 
+#book-container {
+    position: relative;
+
+    width: min(1000px, 95vw, 165vh);
+    aspect-ratio: 16 / 9;
+
+    container-type: inline-size;
+}
+
 #book {
-    width: 1000px;
-    height: 562px;
-    justify-self: center;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    user-select: none;
+    pointer-events: none;
+}
+
+/* Нерухомі сторінки */
+
+.page {
+    position: absolute;
+    top: 10%;
+
+    width: 29%;
+    height: 74%;
+
+    box-sizing: border-box;
+    overflow: hidden;
+
+    color: #422820;
+    font-family: Georgia, serif;
+    font-size: 1.65cqw;
+
+    z-index: 1;
+}
+
+#left-page {
+    left: 17%;
+}
+
+#right-page {
+    left: 53%;
+}
+
+/* Зображення рухомого аркуша */
+
+#turn-paper {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: none;
+    pointer-events: none;
+
+    z-index: 2;
+}
+
+/* Рухомий HTML-вміст */
+
+#turn-page {
+    position: absolute;
+    display: none;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: 3;
+}
+.page-content {
+    width: 29cqw;
+    height: 41.625cqw;
+
+    color: #422820;
+    font-family: Georgia, serif;
+    font-size: 1.65cqw;
+
+    transform-origin: top left;
+    overflow: hidden;
+}
+
+/* Оформлення вмісту */
+
+h1, h2 {
+    text-align: center;
+}
+
+.page img,
+.page-content img {
+    max-width: 100%;
+}
+
+.page p,
+.page-content p {
+    line-height: 1.5;
+}
+
+/* Кнопки перегортання */
+
+.arrow {
+    position: absolute;
+    bottom: 13%;
+
+    background: transparent;
+    border: none;
+
+    color: #67432c;
+    font-size: 2.5cqw;
+
+    cursor: pointer;
+    z-index: 5;
+}
+
+.arrow:hover {
+    color: #aa672b;
+}
+
+.arrow:disabled {
+    visibility: hidden;
+}
+
+#prev {
+    left: 16%;
+}
+
+#next {
+    right: 16%;
 }

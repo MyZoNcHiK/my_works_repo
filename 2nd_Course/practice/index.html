@@ -2,12 +2,76 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <title>CrusedCrowns</title>
+    <title>CrushedCrowns</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
 </head>
 <body>
-    <div id="container">
+
+<div id="container">
+    <div id="book-container">
+
         <img src="book1.png" alt="Книга" id="book">
+
+        <!-- Нерухомі сторінки -->
+        <div id="left-page" class="page"></div>
+        <div id="right-page" class="page"></div>
+
+        <!-- Рухома сторінка -->
+        <img id="turn-paper" src="book1.png" alt="">
+
+        <div id="turn-page">
+            <div id="turn-content" class="page-content"></div>
+        </div>
+
+        <!-- Керування -->
+        <button id="prev" class="arrow" type="button">❮</button>
+        <button id="next" class="arrow" type="button">❯</button>
+
     </div>
+</div>
+
+<!-- Сторінка 1 -->
+<template class="book-page">
+    <h1>CrusedCrowns</h1>
+    <p>Ласкаво просимо до світу проклятих корон.</p>
+    <p>Тут починається твоя історія.</p>
+</template>
+
+<!-- Сторінка 2 -->
+<template class="book-page">
+    <h2>Зміст</h2>
+    <ol>
+        <li>Історія світу</li>
+        <li>Королівства</li>
+        <li>Персонажі</li>
+    </ol>
+</template>
+
+<!-- Сторінка 3 -->
+<template class="book-page">
+    <h2>Історія світу</h2>
+    <p>Багато століть тому існувало велике королівство...</p>
+</template>
+
+<!-- Сторінка 4 -->
+<template class="book-page">
+    <h2>Королівства</h2>
+    <p>Північне королівство.</p>
+    <p>Землі забутих правителів.</p>
+</template>
+
+<!-- Сторінка 5 -->
+<template class="book-page">
+    <h2>Персонажі</h2>
+    <p>Лицарі, маги та мандрівники.</p>
+</template>
+
+<!-- Сторінка 6 -->
+<template class="book-page">
+    <h2>Бестіарій</h2>
+    <p>Невідомі істоти цього світу.</p>
+</template>
+
 </body>
 </html>
