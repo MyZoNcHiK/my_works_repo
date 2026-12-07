@@ -1,0 +1,721 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1000</width>
+    <height>560</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>810</width>
+    <height>470</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Tom &amp; Jerry — Назарук Максим</string>
+  </property>
+  <property name="styleSheet">
+   <string>QMainWindow, QWidget#centralwidget { background: #201a17; }
+QWidget { color: #fff5eb; font-family: Arial; font-size: 14px; }
+QLabel { background: transparent; color: #f4e7da; }
+QFrame#header, QFrame#board, QFrame#actions, QFrame#footer { background: #2b2320; border: 1px solid #493a33; border-radius: 14px; }
+QFrame[card="true"] { background: #231c19; border: 1px solid #534037; border-radius: 12px; }
+QLabel#title { color: #ffb347; font-size: 28px; font-weight: bold; }
+QLabel#subtitle, QLabel#instruction { color: #cdb8a8; }
+QLabel[role="position"] { color: #ffcf96; font-size: 12px; font-weight: bold; }
+QLabel[role="actor"] { color: #fff1dc; font-size: 16px; font-weight: bold; }
+QLabel[role="picture"] { color: #79675b; font-size: 28px; }
+QLabel#movesLabel { color: #ffd166; font-size: 16px; font-weight: bold; }
+QLabel#statusLabel { color: #e9d9ca; }
+QLabel#authorLabel { color: #d7bca6; font-size: 12px; }
+QPushButton { background: #ff6b35; border: 1px solid #ff6b35; color: #fffaf5; border-radius: 8px; padding: 9px 14px; font-weight: bold; }
+QPushButton:hover { background: #ff844f; }
+QPushButton:pressed { background: #db5426; }
+QPushButton:disabled { background: #302722; border-color: #483a32; color: #a18c7d; }
+QPushButton#spikeButton, QPushButton#resetButton { background: #59463c; border-color: #725645; }
+QPushButton#spikeButton:checked { background: #80502c; border-color: #ffb347; }
+QPushButton#spikeButton:hover, QPushButton#resetButton:hover { background: #705548; }
+QCheckBox { color: #f4e7da; spacing: 8px; }
+QCheckBox::indicator { width: 15px; height: 15px; }
+</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="rootLayout" stretch="0,1,0,0">
+    <property name="spacing">
+     <number>12</number>
+    </property>
+    <property name="leftMargin">
+     <number>16</number>
+    </property>
+    <property name="topMargin">
+     <number>16</number>
+    </property>
+    <property name="rightMargin">
+     <number>16</number>
+    </property>
+    <property name="bottomMargin">
+     <number>16</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="header">
+      <layout class="QVBoxLayout" name="headerLayout">
+       <property name="spacing">
+        <number>5</number>
+       </property>
+       <property name="leftMargin">
+        <number>16</number>
+       </property>
+       <property name="topMargin">
+        <number>16</number>
+       </property>
+       <property name="rightMargin">
+        <number>16</number>
+       </property>
+       <property name="bottomMargin">
+        <number>16</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="title">
+         <property name="text">
+          <string>Tom &amp; Jerry</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="subtitle">
+         <property name="text">
+          <string>Стрибай між позиціями та спробуй обійти Спайка.</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QFrame" name="board">
+      <layout class="QVBoxLayout" name="boardLayout" stretch="0,1">
+       <property name="spacing">
+        <number>12</number>
+       </property>
+       <property name="leftMargin">
+        <number>14</number>
+       </property>
+       <property name="topMargin">
+        <number>14</number>
+       </property>
+       <property name="rightMargin">
+        <number>14</number>
+       </property>
+       <property name="bottomMargin">
+        <number>14</number>
+       </property>
+       <item>
+        <layout class="QHBoxLayout" name="boardTop">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="instruction">
+           <property name="text">
+            <string>Ігрове поле  •  Стрибок на дві позиції вперед</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="topSpace">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeType">
+            <enum>QSizePolicy::Expanding</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>12</width>
+             <height>8</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QLabel" name="movesLabel">
+           <property name="text">
+            <string>Стрибки: 0</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="positions" stretch="1,1,1,1,1">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <item>
+          <widget class="QFrame" name="card1">
+           <property name="card" stdset="0">
+            <bool>true</bool>
+           </property>
+           <layout class="QVBoxLayout" name="cardLayout1" stretch="0,1,0,0">
+            <property name="spacing">
+             <number>7</number>
+            </property>
+            <property name="leftMargin">
+             <number>10</number>
+            </property>
+            <property name="topMargin">
+             <number>10</number>
+            </property>
+            <property name="rightMargin">
+             <number>10</number>
+            </property>
+            <property name="bottomMargin">
+             <number>10</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="position1">
+              <property name="text">
+               <string>ПОЗИЦІЯ 01</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+              <property name="role" stdset="0">
+               <string>position</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="picture1">
+              <property name="text">
+               <string>—</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+              <property name="role" stdset="0">
+               <string>picture</string>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>112</width>
+                <height>116</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label">
+              <property name="text">
+               <string>Том</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+              <property name="role" stdset="0">
+               <string>actor</string>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>24</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="pushButton">
+              <property name="text">
+               <string>Стриб</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="card2">
+           <property name="card" stdset="0">
+            <bool>true</bool>
+           </property>
+           <layout class="QVBoxLayout" name="cardLayout2" stretch="0,1,0,0">
+            <property name="spacing">
+             <number>7</number>
+            </property>
+            <property name="leftMargin">
+             <number>10</number>
+            </property>
+            <property name="topMargin">
+             <number>10</number>
+            </property>
+            <property name="rightMargin">
+             <number>10</number>
+            </property>
+            <property name="bottomMargin">
+             <number>10</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="position2">
+              <property name="text">
+               <string>ПОЗИЦІЯ 02</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+              <property name="role" stdset="0">
+               <string>position</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="picture2">
+              <property name="text">
+               <string>—</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+              <property name="role" stdset="0">
+               <string>picture</string>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>112</width>
+                <height>116</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_2">
+              <property name="text">
+               <string>Джері</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+              <property name="role" stdset="0">
+               <string>actor</string>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>24</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="pushButton_2">
+              <property name="text">
+               <string>Стриб</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="card3">
+           <property name="card" stdset="0">
+            <bool>true</bool>
+           </property>
+           <layout class="QVBoxLayout" name="cardLayout3" stretch="0,1,0,0">
+            <property name="spacing">
+             <number>7</number>
+            </property>
+            <property name="leftMargin">
+             <number>10</number>
+            </property>
+            <property name="topMargin">
+             <number>10</number>
+            </property>
+            <property name="rightMargin">
+             <number>10</number>
+            </property>
+            <property name="bottomMargin">
+             <number>10</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="position3">
+              <property name="text">
+               <string>ПОЗИЦІЯ 03</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+              <property name="role" stdset="0">
+               <string>position</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="picture3">
+              <property name="text">
+               <string>—</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+              <property name="role" stdset="0">
+               <string>picture</string>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>112</width>
+                <height>116</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_3">
+              <property name="text">
+               <string />
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+              <property name="role" stdset="0">
+               <string>actor</string>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>24</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="pushButton_3">
+              <property name="text">
+               <string>Стриб</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="card4">
+           <property name="card" stdset="0">
+            <bool>true</bool>
+           </property>
+           <layout class="QVBoxLayout" name="cardLayout4" stretch="0,1,0,0">
+            <property name="spacing">
+             <number>7</number>
+            </property>
+            <property name="leftMargin">
+             <number>10</number>
+            </property>
+            <property name="topMargin">
+             <number>10</number>
+            </property>
+            <property name="rightMargin">
+             <number>10</number>
+            </property>
+            <property name="bottomMargin">
+             <number>10</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="position4">
+              <property name="text">
+               <string>ПОЗИЦІЯ 04</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+              <property name="role" stdset="0">
+               <string>position</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="picture4">
+              <property name="text">
+               <string>—</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+              <property name="role" stdset="0">
+               <string>picture</string>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>112</width>
+                <height>116</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_4">
+              <property name="text">
+               <string />
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+              <property name="role" stdset="0">
+               <string>actor</string>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>24</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="pushButton_4">
+              <property name="text">
+               <string>Стриб</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="card5">
+           <property name="card" stdset="0">
+            <bool>true</bool>
+           </property>
+           <layout class="QVBoxLayout" name="cardLayout5" stretch="0,1,0,0">
+            <property name="spacing">
+             <number>7</number>
+            </property>
+            <property name="leftMargin">
+             <number>10</number>
+            </property>
+            <property name="topMargin">
+             <number>10</number>
+            </property>
+            <property name="rightMargin">
+             <number>10</number>
+            </property>
+            <property name="bottomMargin">
+             <number>10</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="position5">
+              <property name="text">
+               <string>ПОЗИЦІЯ 05</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+              <property name="role" stdset="0">
+               <string>position</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="picture5">
+              <property name="text">
+               <string>—</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+              <property name="role" stdset="0">
+               <string>picture</string>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>112</width>
+                <height>116</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_5">
+              <property name="text">
+               <string />
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+              <property name="role" stdset="0">
+               <string>actor</string>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>24</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="pushButton_5">
+              <property name="text">
+               <string>Стриб</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QFrame" name="actions">
+      <layout class="QHBoxLayout" name="actionsLayout">
+       <property name="spacing">
+        <number>10</number>
+       </property>
+       <property name="leftMargin">
+        <number>12</number>
+       </property>
+       <property name="topMargin">
+        <number>12</number>
+       </property>
+       <property name="rightMargin">
+        <number>12</number>
+       </property>
+       <property name="bottomMargin">
+        <number>12</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="statusLabel">
+         <property name="text">
+          <string>Оберіть персонажа та натисніть «Стриб».</string>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="actionSpace">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Expanding</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>12</width>
+           <height>8</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="spikeButton">
+         <property name="text">
+          <string>Додати Спайка</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="resetButton">
+         <property name="text">
+          <string>Почати заново</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QFrame" name="footer">
+      <layout class="QHBoxLayout" name="footerLayout">
+       <property name="spacing">
+        <number>12</number>
+       </property>
+       <property name="leftMargin">
+        <number>12</number>
+       </property>
+       <property name="topMargin">
+        <number>12</number>
+       </property>
+       <property name="rightMargin">
+        <number>12</number>
+       </property>
+       <property name="bottomMargin">
+        <number>12</number>
+       </property>
+       <item>
+        <spacer name="footerSpace">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Expanding</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>12</width>
+           <height>8</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QLabel" name="authorLabel">
+         <property name="text">
+          <string>Назарук Максим  |  07.12.2026</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignRight|Qt::AlignVCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QCheckBox" name="checkBox">
+         <property name="text">
+          <string>Про розробника</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources />
+ <connections />
+</ui>
