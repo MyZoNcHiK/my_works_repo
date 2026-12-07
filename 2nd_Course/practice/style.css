@@ -3,7 +3,13 @@ body {
     height: 100vh;
     overflow: hidden;
 
-    background-image: url("table.png");
+    background-color: #4b2b21;
+    background-image:
+        radial-gradient(ellipse at 43% 35%,
+            rgba(255, 196, 117, 0.10) 0%,
+            transparent 50%,
+            rgba(29, 12, 18, 0.32) 100%),
+        url("table.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -20,23 +26,22 @@ body {
 
 #book-container {
     position: relative;
-
-    width: min(1000px, 95vw, 165vh);
-    aspect-ratio: 16 / 9;
+    
+    width: max(70vw, 120vh);
+    aspect-ratio: 14/9;
 
     container-type: inline-size;
 }
 
 #book {
+    filter:
+        drop-shadow(0 0.2cqw 0.25cqw rgba(18, 8, 6, 0.9))
+        drop-shadow(0.5cqw 0.9cqw 0.8cqw rgba(18, 8, 6, 0.6))
+        drop-shadow(0.9cqw 1.8cqw 2cqw rgba(18, 8, 6, 0.42));
     position: absolute;
     width: 100%;
     height: 100%;
-
-    user-select: none;
-    pointer-events: none;
 }
-
-/* Нерухомі сторінки */
 
 .page {
     position: absolute;
@@ -45,7 +50,6 @@ body {
     width: 29%;
     height: 74%;
 
-    box-sizing: border-box;
     overflow: hidden;
 
     color: #422820;
@@ -63,30 +67,24 @@ body {
     left: 53%;
 }
 
-/* Зображення рухомого аркуша */
-
 #turn-paper {
     position: absolute;
     inset: 0;
 
     width: 100%;
     height: 100%;
-
+    
     display: none;
-    pointer-events: none;
-
     z-index: 2;
 }
 
-/* Рухомий HTML-вміст */
-
 #turn-page {
     position: absolute;
-    display: none;
 
     overflow: hidden;
     pointer-events: none;
 
+    display: none;
     z-index: 3;
 }
 .page-content {
@@ -101,23 +99,17 @@ body {
     overflow: hidden;
 }
 
-/* Оформлення вмісту */
-
 h1, h2 {
     text-align: center;
 }
 
-.page img,
-.page-content img {
+.page img, .page-content img {
     max-width: 100%;
 }
 
-.page p,
-.page-content p {
+.page p, .page-content p {
     line-height: 1.5;
 }
-
-/* Кнопки перегортання */
 
 .arrow {
     position: absolute;
