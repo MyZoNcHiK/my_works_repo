@@ -44,7 +44,6 @@ class PizzaWindow(QtWidgets.QMainWindow):
         super().__init__()
         uic.loadUi(str(BASE_DIR / 'pizza.ui'), self)
 
-        # Reserve the drink area before giving the remaining height to the pizza.
         self.labelPreview.setSizePolicy(QtWidgets.QSizePolicy.Ignored, QtWidgets.QSizePolicy.Ignored)
         self.labelDrinkImage.setSizePolicy(QtWidgets.QSizePolicy.Ignored, QtWidgets.QSizePolicy.Fixed)
         self.labelDrinkImage.setFixedHeight(136)
@@ -113,7 +112,6 @@ class PizzaWindow(QtWidgets.QMainWindow):
         self.labelFooter.setText(f'Розробник: {DEVELOPER}    |    Дата розробки: {DEVELOP_DATE}')
         self.clear_form(initial=True)
 
-        # Render after Qt has assigned the final sizes, including on resize.
         self.preview_timer = QtCore.QTimer(self)
         self.preview_timer.setSingleShot(True)
         self.preview_timer.timeout.connect(self.refresh_preview_sizes)
@@ -282,8 +280,7 @@ class PizzaWindow(QtWidgets.QMainWindow):
         self.labelPreview.setPixmap(canvas)
 
 
-if __name__ == '__main__':
-    app = QtWidgets.QApplication(sys.argv)
-    window = PizzaWindow()
-    window.show()
-    sys.exit(app.exec_())
+app = QtWidgets.QApplication(sys.argv)
+window = PizzaWindow()
+window.show()
+sys.exit(app.exec_())
