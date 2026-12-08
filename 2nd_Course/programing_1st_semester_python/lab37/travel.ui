@@ -2,236 +2,106 @@
 <ui version="4.0">
  <class>MainWindow</class>
  <widget class="QMainWindow" name="MainWindow">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>755</width>
-    <height>740</height>
-   </rect>
-  </property>
-  <property name="windowTitle">
-   <string>Назарук — Подорожі Волинню</string>
-  </property>
-  <property name="styleSheet">
-   <string>QMainWindow,QDialog,QWidget#centralwidget {background:#171616;color:#F1F1F1;font-family:Arial;font-size:14px;} QFrame {background:#232020;border-radius:8px;} QLabel {color:#F1F1F1;} QLabel#heading,QLabel#cityTitle {color:#FF5555;font-size:27px;font-weight:bold;} QLabel#subtitle,QLabel#photoStatus {color:#B8BEC9;} QPushButton {background:#302c2c;color:#F1F1F1;border:1px solid #403939;border-radius:5px;padding:10px;text-align:center;} QPushButton:hover,QPushButton:checked {background:#FF5555;color:#171616;} QCheckBox {color:#F1F1F1;padding:8px;} QProgressBar {background:#171616;color:#F1F1F1;border:0;border-radius:4px;text-align:center;min-height:20px;} QProgressBar::chunk {background:#FF5555;border-radius:4px;} QLabel#label {background:#171616;border-radius:5px;color:#B8BEC9;} QLabel#label_2 {font-size:16px;}</string>
-  </property>
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1080</width><height>680</height></rect></property>
+  <property name="minimumSize"><size><width>850</width><height>580</height></size></property>
+  <property name="windowTitle"><string>Подорожі Волинню — Travel Explorer</string></property>
+  <property name="styleSheet"><string notr="true">
+QMainWindow, QDialog, QMessageBox, QWidget#centralwidget {
+    background: #101B18; color: #F5F0E6; font-family: "Segoe UI", Arial; font-size: 14px;
+}
+QLabel { color: #F5F0E6; background: transparent; border: none; }
+QLabel#heading { color: #D9B66F; font-size: 27px; font-weight: bold; }
+QLabel#subtitle, QLabel#navTitle, QLabel#routeHint { color: #A8B8AC; font-size: 12px; }
+QLabel#navTitle, QLabel#sectionCaption { font-weight: bold; }
+QLabel#sectionCaption { color: #D9B66F; font-size: 12px; }
+QLabel#cityTitle { color: #F5F0E6; font-size: 32px; font-weight: bold; }
+QLabel#label_2 { color: #D7E0D8; font-size: 15px; }
+QLabel#photoStatus { color: #D9B66F; font-weight: bold; font-size: 13px; }
+QLabel#label { background: #101B18; border: 1px solid #34483D; border-radius: 8px; color: #A8B8AC; }
+QLabel#passportTitle { color: #D9B66F; font-size: 18px; font-weight: bold; }
+QLabel#progressText { color: #D7E0D8; font-size: 14px; }
+QFrame#gallery, QFrame#details { background: #1B2A25; border: 1px solid #34483D; border-radius: 10px; }
+QFrame#passport { background: #263A31; border: 1px solid #496354; border-radius: 8px; }
+QPushButton { background: #293D33; color: #F5F0E6; border: 1px solid #496354; border-radius: 7px; padding: 9px 12px; font-size: 14px; font-weight: bold; }
+QPushButton:hover { background: #3C5948; border-color: #D9B66F; }
+QPushButton:pressed, QPushButton:checked { background: #D9B66F; color: #17231D; border-color: #D9B66F; }
+QPushButton#city0, QPushButton#city1, QPushButton#city2, QPushButton#city3, QPushButton#city4 { padding: 12px 8px; }
+QPushButton#aboutButton { background: transparent; color: #D9B66F; border: 1px solid #607969; }
+QPushButton#aboutButton:hover { background: #293D33; }
+QPushButton#visitButton { background: #D9B66F; color: #17231D; border: 1px solid #D9B66F; padding: 11px 8px; }
+QPushButton#visitButton:hover { background: #F0D49A; }
+QPushButton#resetButton { color: #B9C8BB; background: transparent; }
+QPushButton#achievementsButton { color: #D9B66F; background: #1B2A25; }
+QCheckBox { color: #E5EBDD; spacing: 8px; padding: 4px; }
+QCheckBox::indicator { width: 17px; height: 17px; border-radius: 4px; }
+QCheckBox::indicator:unchecked { background: #101B18; border: 1px solid #829787; }
+QCheckBox::indicator:checked { background: #D9B66F; border: 1px solid #D9B66F; }
+QProgressBar { background: #101B18; border: none; border-radius: 4px; min-height: 9px; max-height: 9px; }
+QProgressBar::chunk { background: #D9B66F; border-radius: 4px; }
+  </string></property>
   <widget class="QWidget" name="centralwidget">
-   <layout class="QVBoxLayout" name="mainLayout">
-    <item>
-     <widget class="QFrame" name="header">
-      <layout class="QHBoxLayout" name="headerLayout">
-       <item>
-        <widget class="QLabel" name="heading">
-         <property name="text">
-          <string>Подорожі Волинню</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QLabel" name="subtitle">
-         <property name="text">
-          <string>П’ять міст • одна мандрівка</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QPushButton" name="aboutButton">
-         <property name="text">
-          <string>Про програму</string>
-         </property>
-        </widget>
-       </item>
-      </layout>
-     </widget>
-    </item>
-    <item>
-     <layout class="QHBoxLayout" name="bodyLayout">
-      <item>
-       <widget class="QFrame" name="sidebar">
-        <layout class="QVBoxLayout" name="sidebarLayout">
-         <item>
-          <widget class="QLabel" name="navTitle">
-           <property name="text">
-            <string>ОБЕРІТЬ МІСТО</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QPushButton" name="city0">
-           <property name="text">
-            <string>Луцьк</string>
-           </property>
-           <property name="checkable">
-            <bool>true</bool>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QPushButton" name="city1">
-           <property name="text">
-            <string>Володимир</string>
-           </property>
-           <property name="checkable">
-            <bool>true</bool>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QPushButton" name="city2">
-           <property name="text">
-            <string>Ковель</string>
-           </property>
-           <property name="checkable">
-            <bool>true</bool>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QPushButton" name="city3">
-           <property name="text">
-            <string>Нововолинськ</string>
-           </property>
-           <property name="checkable">
-            <bool>true</bool>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QPushButton" name="city4">
-           <property name="text">
-            <string>Горохів</string>
-           </property>
-           <property name="checkable">
-            <bool>true</bool>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QCheckBox" name="checkBox">
-           <property name="text">
-            <string>Нічні фото</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <spacer name="verticalSpacer">
-           <property name="orientation">
-            <enum>Qt::Vertical</enum>
-           </property>
-           <property name="sizeHint" stdset="0">
-            <size>
-             <width>20</width>
-             <height>40</height>
-            </size>
-           </property>
-          </spacer>
-         </item>
-        </layout>
-       </widget>
-      </item>
-      <item>
-       <widget class="QFrame" name="content">
-        <layout class="QVBoxLayout" name="contentLayout">
-         <item>
-          <widget class="QLabel" name="cityTitle">
-           <property name="text">
-            <string>Луцьк</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QLabel" name="label">
-           <property name="minimumSize">
-            <size>
-             <width>480</width>
-             <height>320</height>
-            </size>
-           </property>
-           <property name="text">
-            <string>Фото не завантажено</string>
-           </property>
-           <property name="alignment">
-            <set>Qt::AlignCenter</set>
-           </property>
-           <property name="wordWrap">
-            <bool>true</bool>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QLabel" name="photoStatus">
-           <property name="text">
-            <string>Денне фото</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QLabel" name="label_2">
-           <property name="text">
-            <string/>
-           </property>
-           <property name="wordWrap">
-            <bool>true</bool>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QPushButton" name="photoButton">
-           <property name="text">
-            <string>Додати фото з файлу</string>
-           </property>
-          </widget>
-         </item>
-        </layout>
-       </widget>
-      </item>
-     </layout>
-    </item>
-    <item>
-     <widget class="QFrame" name="passport">
-      <layout class="QVBoxLayout" name="passportLayout">
-       <item>
-        <widget class="QLabel" name="passportTitle">
-         <property name="text">
-          <string>ПАСПОРТ МАНДРІВНИКА</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QProgressBar" name="progress">
-         <property name="maximum">
-          <number>5</number>
-         </property>
-         <property name="value">
-          <number>0</number>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QLabel" name="progressText">
-         <property name="text">
-          <string>Відвідано 0 із 5</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QPushButton" name="visitButton">
-         <property name="text">
-          <string>Позначити відвіданим</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QPushButton" name="resetButton">
-         <property name="text">
-          <string>Скинути маршрут</string>
-         </property>
-        </widget>
-       </item>
-      </layout>
-     </widget>
-    </item>
+   <layout class="QVBoxLayout" name="mainLayout" stretch="0,0,0,1,0">
+    <property name="spacing"><number>12</number></property>
+    <property name="leftMargin"><number>24</number></property><property name="topMargin"><number>20</number></property><property name="rightMargin"><number>24</number></property><property name="bottomMargin"><number>16</number></property>
+    <item><layout class="QHBoxLayout" name="headerLayout">
+     <item><layout class="QVBoxLayout" name="brandLayout">
+      <property name="spacing"><number>3</number></property>
+      <item><widget class="QLabel" name="heading"><property name="text"><string>Подорожі Волинню</string></property></widget></item>
+      <item><widget class="QLabel" name="subtitle"><property name="text"><string>TRAVEL EXPLORER  /  П'ять міст, один маршрут</string></property></widget></item>
+     </layout></item>
+     <item><spacer name="headerSpace"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+     <item><widget class="QPushButton" name="aboutButton"><property name="text"><string>Про програму</string></property></widget></item>
+    </layout></item>
+    <item><widget class="QLabel" name="navTitle"><property name="text"><string>ОБЕРІТЬ МІСТО</string></property></widget></item>
+    <item><layout class="QHBoxLayout" name="navLayout" stretch="1,1,1,1,1">
+     <property name="spacing"><number>8</number></property>
+     <item><widget class="QPushButton" name="city0"><property name="text"><string>Луцьк</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+     <item><widget class="QPushButton" name="city1"><property name="text"><string>Володимир</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+     <item><widget class="QPushButton" name="city2"><property name="text"><string>Ковель</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+     <item><widget class="QPushButton" name="city3"><property name="text"><string>Нововолинськ</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+     <item><widget class="QPushButton" name="city4"><property name="text"><string>Горохів</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+    </layout></item>
+    <item><layout class="QHBoxLayout" name="bodyLayout" stretch="3,2">
+     <property name="spacing"><number>14</number></property>
+     <item><widget class="QFrame" name="gallery"><layout class="QVBoxLayout" name="galleryLayout" stretch="1,0">
+      <property name="spacing"><number>12</number></property>
+      <property name="leftMargin"><number>12</number></property><property name="topMargin"><number>12</number></property><property name="rightMargin"><number>12</number></property><property name="bottomMargin"><number>12</number></property>
+      <item><widget class="QLabel" name="label">
+       <property name="sizePolicy"><sizepolicy hsizetype="Ignored" vsizetype="Ignored"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy></property>
+       <property name="minimumSize"><size><width>220</width><height>180</height></size></property>
+       <property name="text"><string/></property><property name="alignment"><set>Qt::AlignCenter</set></property><property name="wordWrap"><bool>true</bool></property>
+      </widget></item>
+      <item><layout class="QHBoxLayout" name="photoFooter">
+       <item><widget class="QLabel" name="photoStatus"><property name="text"><string>Денне фото</string></property></widget></item>
+       <item><spacer name="photoSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property></spacer></item>
+       <item><widget class="QCheckBox" name="checkBox"><property name="text"><string>Нічні фотографії</string></property></widget></item>
+      </layout></item>
+     </layout></widget></item>
+     <item><widget class="QFrame" name="details">
+      <property name="minimumSize"><size><width>300</width><height>0</height></size></property>
+      <layout class="QVBoxLayout" name="detailsLayout" stretch="0,0,0,1,0">
+       <property name="spacing"><number>9</number></property>
+       <property name="leftMargin"><number>20</number></property><property name="topMargin"><number>18</number></property><property name="rightMargin"><number>20</number></property><property name="bottomMargin"><number>18</number></property>
+       <item><widget class="QLabel" name="sectionCaption"><property name="text"><string>ВОЛИНЬ  /  ПУТІВНИК</string></property></widget></item>
+       <item><widget class="QLabel" name="cityTitle"><property name="text"><string>Луцьк</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+       <item><widget class="QLabel" name="label_2"><property name="text"><string/></property><property name="wordWrap"><bool>true</bool></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignTop</set></property></widget></item>
+       <item><spacer name="detailsSpace"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>12</height></size></property></spacer></item>
+       <item><widget class="QFrame" name="passport"><layout class="QVBoxLayout" name="passportLayout">
+        <property name="spacing"><number>10</number></property>
+        <property name="leftMargin"><number>15</number></property><property name="topMargin"><number>14</number></property><property name="rightMargin"><number>15</number></property><property name="bottomMargin"><number>14</number></property>
+        <item><widget class="QLabel" name="passportTitle"><property name="text"><string>Паспорт мандрівника</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+        <item><widget class="QLabel" name="progressText"><property name="text"><string>Відвідано 0 із 5 міст</string></property></widget></item>
+        <item><widget class="QProgressBar" name="progress"><property name="maximum"><number>5</number></property><property name="value"><number>0</number></property><property name="textVisible"><bool>false</bool></property></widget></item>
+        <item><widget class="QPushButton" name="visitButton"><property name="text"><string>Позначити відвіданим</string></property></widget></item>
+        <item><widget class="QPushButton" name="resetButton"><property name="text"><string>Скинути маршрут</string></property></widget></item>
+       </layout></widget></item>
+      </layout></widget></item>
+    </layout></item>
+    <item><layout class="QHBoxLayout" name="footerLayout">
+     <item><widget class="QLabel" name="routeHint"><property name="text"><string>Відкривайте міста та збирайте досягнення.</string></property></widget></item>
+     <item><spacer name="footerSpace"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+     <item><widget class="QPushButton" name="achievementsButton"><property name="text"><string>Досягнення</string></property></widget></item>
+    </layout></item>
    </layout>
   </widget>
  </widget>
