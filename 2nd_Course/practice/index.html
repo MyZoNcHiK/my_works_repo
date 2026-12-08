@@ -2,76 +2,341 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>CrushedCrowns</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,600;0,700;1,600;1,700&amp;family=Alegreya+SC:wght@800&amp;display=swap">
+    <link rel="stylesheet" href="style.css?v=5">
+    <script src="script.js?v=3" defer></script>
 </head>
 <body>
 
 <div id="container">
     <div id="book-container">
 
-        <img src="book1.png" alt="Книга" id="book">
+        <nav class="bookmarks" aria-label="Розділи книги">
+            <button type="button" class="bookmark is-active" data-page="0" aria-current="page" aria-label="Головна" title="Головна">
+                <picture>
+                    <source media="(max-width: 1000px), (max-aspect-ratio: 5/4), (max-height: 540px), (hover: none) and (pointer: coarse)" srcset="res/bookmarks/vertical/home.png?v=4">
+                    <img src="res/bookmarks/home.png?v=5" alt="" draggable="false">
+                </picture>
+            </button>
+            <button type="button" class="bookmark" data-page="2" aria-label="Персонажі" title="Персонажі">
+                <picture>
+                    <source media="(max-width: 1000px), (max-aspect-ratio: 5/4), (max-height: 540px), (hover: none) and (pointer: coarse)" srcset="res/bookmarks/vertical/characters.png?v=4">
+                    <img src="res/bookmarks/characters.png?v=5" alt="" draggable="false">
+                </picture>
+            </button>
+            <button type="button" class="bookmark" data-page="4" aria-label="Nemor" title="Nemor">
+                <picture>
+                    <source media="(max-width: 1000px), (max-aspect-ratio: 5/4), (max-height: 540px), (hover: none) and (pointer: coarse)" srcset="res/bookmarks/vertical/nemor.png?v=4">
+                    <img src="res/bookmarks/nemor.png?v=5" alt="" draggable="false">
+                </picture>
+            </button>
+            <button type="button" class="bookmark" data-page="6" aria-label="Rick" title="Rick">
+                <picture>
+                    <source media="(max-width: 1000px), (max-aspect-ratio: 5/4), (max-height: 540px), (hover: none) and (pointer: coarse)" srcset="res/bookmarks/vertical/dragon.png?v=4">
+                    <img src="res/bookmarks/dragon.png?v=5" alt="" draggable="false">
+                </picture>
+            </button>
+            <button type="button" class="bookmark" data-page="8" aria-label="Exul" title="Exul">
+                <picture>
+                    <source media="(max-width: 1000px), (max-aspect-ratio: 5/4), (max-height: 540px), (hover: none) and (pointer: coarse)" srcset="res/bookmarks/vertical/knight.png?v=4">
+                    <img src="res/bookmarks/knight.png?v=5" alt="" draggable="false">
+                </picture>
+            </button>
+            <button type="button" class="bookmark" data-page="10" aria-label="Orzeyn" title="Orzeyn">
+                <picture>
+                    <source media="(max-width: 1000px), (max-aspect-ratio: 5/4), (max-height: 540px), (hover: none) and (pointer: coarse)" srcset="res/bookmarks/vertical/orzeyn.png?v=4">
+                    <img src="res/bookmarks/orzeyn.png?v=5" alt="" draggable="false">
+                </picture>
+            </button>
+            <button type="button" class="bookmark" data-page="12" aria-label="Тайли" title="Тайли">
+                <picture>
+                    <source media="(max-width: 1000px), (max-aspect-ratio: 5/4), (max-height: 540px), (hover: none) and (pointer: coarse)" srcset="res/bookmarks/vertical/tiles.png?v=4">
+                    <img src="res/bookmarks/tiles.png?v=5" alt="" draggable="false">
+                </picture>
+            </button>
+        </nav>
 
-        <!-- Нерухомі сторінки -->
-        <div id="left-page" class="page"></div>
-        <div id="right-page" class="page"></div>
+        <img src="res/book/book1.png" alt="Книга" id="book">
 
-        <!-- Рухома сторінка -->
-        <img id="turn-paper" src="book1.png" alt="">
+        <div class="reading-frame">
+            <div id="reading-scroll" class="reading-scroll" aria-label="Сторінки поточного розділу">
+                <div id="left-page" class="page"></div>
+                <div id="right-page" class="page"></div>
+            </div>
+        </div>
+
+        <img id="turn-paper" src="res/book/book1.png" alt="">
 
         <div id="turn-page">
             <div id="turn-content" class="page-content"></div>
         </div>
 
-        <!-- Керування -->
-        <button id="prev" class="arrow" type="button">❮</button>
-        <button id="next" class="arrow" type="button">❯</button>
+        <div class="reading-controls">
+            <button id="prev" class="arrow" type="button" aria-label="Попередній розділ">❮</button>
+            <div class="reading-status" aria-live="polite" aria-atomic="true">
+                <span id="reading-title">Головна</span>
+                <span id="reading-count">1 / 7</span>
+            </div>
+            <button id="next" class="arrow" type="button" aria-label="Наступний розділ">❯</button>
+        </div>
 
     </div>
 </div>
 
-<!-- Сторінка 1 -->
 <template class="book-page">
-    <h1>CrusedCrowns</h1>
-    <p>Ласкаво просимо до світу проклятих корон.</p>
-    <p>Тут починається твоя історія.</p>
+    <h1 class="lore-title">CrushedCrowns</h1>
+    <p class="lore-subtitle">Розтрощені корони</p>
+    <div class="lore-copy">
+        <p>Колись вони були володарями. Королі, покровителі цілих світів, ватажки розбійників — кожен мав власне місце на вершині.</p>
+        <p>Та невідома сила вирвала їх із рідних світів і звела в одному.</p>
+        <p>Тут їхні колишні титули більше нічого не варті. Серед рівних собі вони мають знову вибороти владу й навіть право на існування.</p>
+        <p class="lore-motto">Корони розтрощено. Боротьба за них лише починається.</p>
+    </div>
 </template>
 
-<!-- Сторінка 2 -->
 <template class="book-page">
-    <h2>Зміст</h2>
-    <ol>
-        <li>Історія світу</li>
-        <li>Королівства</li>
-        <li>Персонажі</li>
+    <h2 class="lore-title">Про гру</h2>
+    <div class="lore-copy">
+        <p>CrushedCrowns — стратегія на шестикутному полі, у центрі якої стоять унікальні персонажі, а не розбудова міст.</p>
+        <p>Кожен володар має власні характеристики, здібності та можливість призивати підлеглих зі свого рідного світу.</p>
+        <p>Керуй персонажем і його військом, використовуй особливості місцевості та знаходь власний шлях до перемоги.</p>
+    </div>
+    <h3 class="lore-contents-title">Зміст</h3>
+    <ol class="section-list lore-contents">
+        <li><button class="page-link" type="button" data-page="2">Персонажі</button></li>
+        <li><button class="page-link" type="button" data-page="4">Nemor</button></li>
+        <li><button class="page-link" type="button" data-page="6">Rick</button></li>
+        <li><button class="page-link" type="button" data-page="8">Exul</button></li>
+        <li><button class="page-link" type="button" data-page="10">Orzeyn</button></li>
+        <li><button class="page-link" type="button" data-page="12">Тайли</button></li>
     </ol>
 </template>
 
-<!-- Сторінка 3 -->
-<template class="book-page">
-    <h2>Історія світу</h2>
-    <p>Багато століть тому існувало велике королівство...</p>
-</template>
-
-<!-- Сторінка 4 -->
-<template class="book-page">
-    <h2>Королівства</h2>
-    <p>Північне королівство.</p>
-    <p>Землі забутих правителів.</p>
-</template>
-
-<!-- Сторінка 5 -->
 <template class="book-page">
     <h2>Персонажі</h2>
-    <p>Лицарі, маги та мандрівники.</p>
+    <div class="lore-copy">
+        <p>Чотири володарі. Чотири різні долі. Кожен залишив позаду світ, у якому його влада мала власне обличчя.</p>
+        <p>Обери персонажа, щоб дізнатися його історію.</p>
+    </div>
+    <ol class="section-list hero-list">
+        <li><button class="page-link" type="button" data-page="4">Nemor</button></li>
+        <li><button class="page-link" type="button" data-page="6">Rick</button></li>
+        <li><button class="page-link" type="button" data-page="8">Exul</button></li>
+        <li><button class="page-link" type="button" data-page="10">Orzeyn</button></li>
+    </ol>
 </template>
 
-<!-- Сторінка 6 -->
 <template class="book-page">
-    <h2>Бестіарій</h2>
-    <p>Невідомі істоти цього світу.</p>
+    <h2 class="hero-gallery-title">Герої</h2>
+    <div class="hero-grid">
+        <button class="page-link hero-card" type="button" data-page="4" aria-label="Відкрити розділ Nemor">
+            <img class="hero-idle" data-hero="Nemor" src="res/heroes/previews/Nemor-idle.png?v=3" alt="" width="97" height="96" draggable="false">
+            <span>Nemor</span>
+        </button>
+        <button class="page-link hero-card" type="button" data-page="6" aria-label="Відкрити розділ Rick">
+            <img class="hero-idle" data-hero="Rick" src="res/heroes/previews/Rick-idle.png?v=3" alt="" width="97" height="96" draggable="false">
+            <span>Rick</span>
+        </button>
+        <button class="page-link hero-card" type="button" data-page="8" aria-label="Відкрити розділ Exul">
+            <img class="hero-idle" data-hero="Exul" src="res/heroes/previews/Exul-idle.png?v=3" alt="" width="97" height="96" draggable="false">
+            <span>Exul</span>
+        </button>
+        <button class="page-link hero-card" type="button" data-page="10" aria-label="Відкрити розділ Orzeyn">
+            <img class="hero-idle" data-hero="Orzeyn" src="res/heroes/previews/Orzeyn-idle.png?v=3" alt="" width="97" height="96" draggable="false">
+            <span>Orzeyn</span>
+        </button>
+    </div>
 </template>
+
+<template class="book-page">
+    <h2 class="lore-title">Nemor</h2>
+    <p class="lore-subtitle hero-epithet">Покровитель живого світу</p>
+    <img class="hero-preview hero-idle" data-hero="Nemor" src="res/heroes/previews/Nemor-idle.png?v=3" alt="Nemor" width="97" height="96" draggable="false">
+</template>
+
+<template class="book-page">
+    <h2 class="lore-title">Історія</h2>
+    <div class="lore-copy character-lore">
+        <p>Його рідний світ цілком оповитий лісами. Там природа визначає життя, а Немор стоїть на її сторожі.</p>
+        <p>Мудрий і надійний правитель, він здобув довіру підданих та став покровителем усього живого. Тепер, далеко від рідних земель, йому знову належить відстояти своє місце серед володарів.</p>
+        <p class="lore-note">Ім’я походить від латинської основи nemor- (nemus — гай, лісиста місцевість).</p>
+    </div>
+    <section class="skill-section" aria-label="Здібності персонажа">
+        <h3>Здібності</h3>
+        <div class="skill-grid">
+            <button type="button" class="skill-button" data-skill="nemor-roots" aria-controls="skill-note" aria-expanded="false" aria-label="Коріння варти — активна здібність">
+                <img src="res/skills/nemor-roots.png" alt="" width="40" height="40" draggable="false">
+                <span class="skill-name">Коріння варти</span>
+                <span class="skill-type">Активна</span>
+            </button>
+            <button type="button" class="skill-button" data-skill="nemor-grove" aria-controls="skill-note" aria-expanded="false" aria-label="Поклик гаю — активна здібність">
+                <img src="res/skills/nemor-grove.png" alt="" width="40" height="40" draggable="false">
+                <span class="skill-name">Поклик гаю</span>
+                <span class="skill-type">Активна</span>
+            </button>
+            <button type="button" class="skill-button passive" data-skill="nemor-canopy" aria-controls="skill-note" aria-expanded="false" aria-label="Захист крони — пасивна здібність">
+                <img src="res/skills/nemor-canopy.png" alt="" width="40" height="40" draggable="false">
+                <span class="skill-name">Захист крони</span>
+                <span class="skill-type">Пасивна</span>
+            </button>
+        </div>
+    </section>
+</template>
+
+<template class="book-page">
+    <h2 class="lore-title">Rick</h2>
+    <p class="lore-subtitle hero-epithet">Король безладу</p>
+    <img class="hero-preview hero-idle" data-hero="Rick" src="res/heroes/previews/Rick-idle.png?v=3" alt="Rick" width="97" height="96" draggable="false">
+</template>
+
+<template class="book-page">
+    <h2 class="lore-title">Історія</h2>
+    <div class="lore-copy character-lore">
+        <p>Бунтівний син короля ящеролюдів, Рік успадкував трон, але не прагнув наслідувати свого батька.</p>
+        <p>Під його владою королівство занурилося в хаос. Порядок поступився сваволі, а ближчими за шляхетних лицарів йому стали розбійники й авантюристи.</p>
+        <p>У новому світі Рік має нагоду знову здобути корону — і правити за власними правилами.</p>
+    </div>
+    <section class="skill-section" aria-label="Здібності персонажа">
+        <h3>Здібності</h3>
+        <div class="skill-grid">
+            <button type="button" class="skill-button" data-skill="rick-rush" aria-controls="skill-note" aria-expanded="false" aria-label="Королівський наскок — активна здібність">
+                <img src="res/skills/rick-rush.png" alt="" width="40" height="40" draggable="false">
+                <span class="skill-name">Королівський наскок</span>
+                <span class="skill-type">Активна</span>
+            </button>
+            <button type="button" class="skill-button" data-skill="rick-raid" aria-controls="skill-note" aria-expanded="false" aria-label="Наліт зграї — активна здібність">
+                <img src="res/skills/rick-raid.png" alt="" width="40" height="40" draggable="false">
+                <span class="skill-name">Наліт зграї</span>
+                <span class="skill-type">Активна</span>
+            </button>
+            <button type="button" class="skill-button passive" data-skill="rick-loot" aria-controls="skill-note" aria-expanded="false" aria-label="Здобич переможця — пасивна здібність">
+                <img src="res/skills/rick-loot.png" alt="" width="40" height="40" draggable="false">
+                <span class="skill-name">Здобич переможця</span>
+                <span class="skill-type">Пасивна</span>
+            </button>
+        </div>
+    </section>
+</template>
+
+<template class="book-page">
+    <h2 class="lore-title">Exul</h2>
+    <p class="lore-subtitle hero-epithet">Кошмар чудовиськ</p>
+    <img class="hero-preview hero-idle" data-hero="Exul" src="res/heroes/previews/Exul-idle.png?v=3" alt="Exul" width="97" height="96" draggable="false">
+</template>
+
+<template class="book-page">
+    <h2 class="lore-title">Історія</h2>
+    <div class="lore-copy character-lore">
+        <p>Колись Ексул був звичайним ковалем. Коли темні сили вторглися в його світ, вони перетворили його на чудовисько.</p>
+        <p>Та замість покори він обрав бунт. Нездоланною впертістю і власною силою Ексул відвоював свій світ і став тим, кого бояться навіть найстрашніші його почвари.</p>
+        <p>Тепер його чекає нове протистояння.</p>
+        <p class="lore-note">Латинське exul означає «вигнанець», «блукач».</p>
+    </div>
+    <section class="skill-section" aria-label="Здібності персонажа">
+        <h3>Здібності</h3>
+        <div class="skill-grid">
+            <button type="button" class="skill-button" data-skill="exul-anvil" aria-controls="skill-note" aria-expanded="false" aria-label="Удар ковадла — активна здібність">
+                <img src="res/skills/exul-anvil.png" alt="" width="40" height="40" draggable="false">
+                <span class="skill-name">Удар ковадла</span>
+                <span class="skill-type">Активна</span>
+            </button>
+            <button type="button" class="skill-button" data-skill="exul-dread" aria-controls="skill-note" aria-expanded="false" aria-label="Виклик кошмару — активна здібність">
+                <img src="res/skills/exul-dread.png" alt="" width="40" height="40" draggable="false">
+                <span class="skill-name">Виклик кошмару</span>
+                <span class="skill-type">Активна</span>
+            </button>
+            <button type="button" class="skill-button passive" data-skill="exul-unyielding" aria-controls="skill-note" aria-expanded="false" aria-label="Незламний — пасивна здібність">
+                <img src="res/skills/exul-unyielding.png" alt="" width="40" height="40" draggable="false">
+                <span class="skill-name">Незламний</span>
+                <span class="skill-type">Пасивна</span>
+            </button>
+        </div>
+    </section>
+</template>
+
+<template class="book-page">
+    <h2 class="lore-title">Orzeyn</h2>
+    <p class="lore-subtitle hero-epithet">Безликий мечник</p>
+    <img class="hero-preview hero-idle" data-hero="Orzeyn" src="res/heroes/previews/Orzeyn-idle.png?v=3" alt="Orzeyn" width="97" height="96" draggable="false">
+</template>
+
+<template class="book-page">
+    <h2 class="lore-title">Історія</h2>
+    <div class="lore-copy character-lore">
+        <p>Його рідний світ — місце, де жива матерія зростається з металом, а обладунки стають продовженням тіла.</p>
+        <p>Орзейн без зусиль тримає однією рукою меч завбільшки з нього самого. Ніхто не знає, що приховує його безлика маска і ким він був до того, як здобув владу.</p>
+        <p>Навіть серед володарів чужих світів його минуле залишається загадкою.</p>
+    </div>
+    <section class="skill-section" aria-label="Здібності персонажа">
+        <h3>Здібності</h3>
+        <div class="skill-grid">
+            <button type="button" class="skill-button" data-skill="orzeyn-cleave" aria-controls="skill-note" aria-expanded="false" aria-label="Розсікання — активна здібність">
+                <img src="res/skills/orzeyn-cleave.png" alt="" width="40" height="40" draggable="false">
+                <span class="skill-name">Розсікання</span>
+                <span class="skill-type">Активна</span>
+            </button>
+            <button type="button" class="skill-button" data-skill="orzeyn-mend" aria-controls="skill-note" aria-expanded="false" aria-label="Зрощення лат — активна здібність">
+                <img src="res/skills/orzeyn-mend.png" alt="" width="40" height="40" draggable="false">
+                <span class="skill-name">Зрощення лат</span>
+                <span class="skill-type">Активна</span>
+            </button>
+            <button type="button" class="skill-button passive" data-skill="orzeyn-adapt" aria-controls="skill-note" aria-expanded="false" aria-label="Адаптація — пасивна здібність">
+                <img src="res/skills/orzeyn-adapt.png" alt="" width="40" height="40" draggable="false">
+                <span class="skill-name">Адаптація</span>
+                <span class="skill-type">Пасивна</span>
+            </button>
+        </div>
+    </section>
+</template>
+
+<template class="book-page">
+    <h2>Тайли</h2>
+    <div class="lore-copy">
+        <p>Світ CrushedCrowns поділений на шестикутні клітинки — тайли. Вони формують поле, на якому зустрічаються володарі та їхні підлеглі.</p>
+        <p>Взаємодія з місцевістю, розташування персонажів і керування юнітами становлять основу тактичних рішень.</p>
+    </div>
+</template>
+
+<template class="book-page">
+    <h2 class="tile-gallery-title">Місцевість</h2>
+    <div class="tile-grid">
+        <figure class="tile-card">
+            <img src="res/tiles/grass.png" width="97" height="96" alt="" draggable="false">
+            <figcaption>Трав’яниста клітинка</figcaption>
+        </figure>
+        <figure class="tile-card">
+            <img src="res/tiles/snow.png" width="97" height="96" alt="" draggable="false">
+            <figcaption>Зимова клітинка</figcaption>
+        </figure>
+        <figure class="tile-card">
+            <img src="res/tiles/forest.png" width="97" height="96" alt="" draggable="false">
+            <figcaption>Зрілий ліс</figcaption>
+        </figure>
+        <figure class="tile-card">
+            <img src="res/tiles/snow-rocks.png" width="97" height="96" alt="" draggable="false">
+            <figcaption>Засніжене каміння</figcaption>
+        </figure>
+        <figure class="tile-card">
+            <img src="res/tiles/field-3.png" width="97" height="96" alt="" draggable="false">
+            <figcaption>Поле · III стадія</figcaption>
+        </figure>
+    </div>
+</template>
+
+<aside id="skill-note" class="skill-note" aria-hidden="true" aria-labelledby="skill-note-title" inert>
+    <div class="skill-note-paper">
+        <button class="skill-note-close" type="button" aria-label="Закрити записку">×</button>
+        <div class="skill-note-top">
+            <img id="skill-note-icon" alt="" width="40" height="40">
+            <div><div id="skill-note-hero" class="skill-note-hero"></div><div id="skill-note-type" class="skill-note-type"></div></div>
+        </div>
+        <h2 id="skill-note-title"></h2>
+        <div class="skill-note-rule" aria-hidden="true">◆</div>
+        <p id="skill-note-description"></p>
+    </div>
+</aside>
 
 </body>
 </html>

@@ -7,15 +7,20 @@ const turnContent = document.getElementById("turn-content");
 const prev = document.getElementById("prev");
 const next = document.getElementById("next");
 const pages = document.querySelectorAll(".book-page");
+const bookmarks = document.querySelectorAll(".bookmark");
 let currentPage = 0;
 let isAnimating = false;
 const frameDelay = 65;
+const compactLayout = window.matchMedia("(max-width: 1000px), (max-aspect-ratio: 5/4), (max-height: 540px), (hover: none) and (pointer: coarse)");
+const readingScroll = document.getElementById("reading-scroll");
+const readingTitle = document.getElementById("reading-title");
+const readingCount = document.getElementById("reading-count");
 
 const images = [];
 
 for (let i = 1; i <= 9; i++) {
     const image = new Image();
-    image.src = `book${i}.png`;
+    image.src = `res/book/book${i}.png`;
     images.push(image);
 }
 
@@ -113,7 +118,7 @@ const layoutProperties = [
 ];
 const childProperties = [...layoutProperties, "margin-top", "margin-right",
     "margin-bottom", "margin-left", "box-sizing", "text-decoration-line",
-    "text-decoration-color", "vertical-align"];
+    "text-decoration-color", "vertical-align", "width", "height", "min-width", "max-width", "aspect-ratio", "border-top-width", "border-right-width", "border-bottom-width", "border-left-width"];
 
 function copyStyles(source, target, properties) {
     const styles = getComputedStyle(source);
@@ -147,7 +152,6 @@ function prepareTurnContent(side, pageIndex) {
             boxSizing: "border-box", margin: "0", transformOrigin: "0 0",
             transition: "none", translate: "none", rotate: "none", scale: "none"
         });
-        turnContent.dataset.page = String(pageIndex);
         return { sourceRect: source.getBoundingClientRect(), width, height };
     } finally {
         source.replaceChildren(...originalNodes);
@@ -174,10 +178,59 @@ function alignTurnLayer() {
     return turnPage.getBoundingClientRect();
 }
 
+const heroFrameCounts = { Nemor: 4, Rick: 5, Exul: 6, Orzeyn: 6 };
+const heroFallbackCounts = { Nemor: 4, Rick: 6, Exul: 7, Orzeyn: 6 };
+const heroAnimations = new Map();
+const heroFrameDelays = { Nemor: 1000, Rick: 400, Exul: 400, Orzeyn: 400 };
+const heroAnimationStart = performance.now();
+
+function refreshHeroAnimations(root = document) {
+    const elapsed = performance.now() - heroAnimationStart;
+    root.querySelectorAll("img[data-hero]").forEach(img => {
+        const name = img.dataset.hero;
+        const frames = heroAnimations.get(name);
+        if (!frames) return;
+        const tick = Math.floor(elapsed / heroFrameDelays[name]);
+        const src = frames[tick % frames.length];
+        if (img.getAttribute("src") !== src) img.src = src;
+    });
+}
+
+function preloadHeroFrame(src) {
+    return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => resolve(img.naturalWidth === 97 && img.naturalHeight === 96 ? src : null);
+        img.onerror = () => resolve(null);
+        img.src = src;
+    });
+}
+
+async function loadHeroFrames(name) {
+    const fallbackPaths = Array.from({ length: heroFallbackCounts[name] }, (_, i) =>
+        `res/heroes/previews/${name}/${name}-idle-anim${i + 1}.png?v=3`);
+    const fallback = await Promise.all(fallbackPaths.map(preloadHeroFrame));
+    if (fallback.every(Boolean)) {
+        heroAnimations.set(name, fallback);
+        refreshHeroAnimations();
+    }
+    if (name === "Nemor") return;
+    const paths = Array.from({ length: heroFrameCounts[name] }, (_, i) =>
+        `res/heroes/${name}/${name}-idle-anim${i + 1}.png`);
+    const frames = await Promise.all(paths.map(preloadHeroFrame));
+    if (frames.every(Boolean)) {
+        heroAnimations.set(name, frames);
+        refreshHeroAnimations();
+    }
+}
+
+Object.keys(heroFrameCounts).forEach(loadHeroFrames);
+setInterval(refreshHeroAnimations, 40);
+
 function showPage(element, index) {
     element.replaceChildren();
     if (pages[index]) {
         element.appendChild(pages[index].content.cloneNode(true));
+        refreshHeroAnimations(element);
     }
 }
 
@@ -187,6 +240,11 @@ function renderPages() {
 
     prev.disabled = currentPage === 0;
     next.disabled = currentPage + 2 >= pages.length;
+
+    updateBookmarks();
+    const tab = Array.from(bookmarks).find(button => Number(button.dataset.page) === currentPage);
+    readingTitle.textContent = tab?.getAttribute("aria-label") || "";
+    readingCount.textContent = `${currentPage / 2 + 1} / ${Math.ceil(pages.length / 2)}`;
 }
 
 function sleep(ms) {
@@ -225,6 +283,23 @@ function renderFrame(index, basePage) {
     turnContent.style.transform = cssMatrix(multiply(toLayer, multiply(turnTransform, fromContent)));
 }
 
+function openCompactPage(targetPage) {
+    if (currentPage === targetPage || isAnimating) return;
+    closeSkillNote();
+    currentPage = targetPage;
+    renderPages();
+    readingScroll.scrollTop = 0;
+    readingScroll.classList.remove("is-entering");
+    void readingScroll.offsetWidth;
+    readingScroll.classList.add("is-entering");
+}
+readingScroll.addEventListener("animationend", () => readingScroll.classList.remove("is-entering"));
+compactLayout.addEventListener("change", () => {
+    readingScroll.classList.remove("is-entering");
+    readingScroll.scrollTop = 0;
+    turnGeometry = null;
+});
+
 async function flip(direction) {
     if (isAnimating) return;
 
@@ -234,6 +309,12 @@ async function flip(direction) {
         return;
     }
 
+    if (compactLayout.matches) {
+        openCompactPage(targetPage);
+        return;
+    }
+
+    closeSkillNote();
     isAnimating = true;
     turnGeometry = null;
 
@@ -250,11 +331,13 @@ async function flip(direction) {
 
     if (direction === 1) {
         for (let i = 0; i < frames.length; i++) {
+            if (compactLayout.matches) break;
             renderFrame(i, basePage);
             await sleep(frameDelay);
         }
     } else {
         for (let i = frames.length - 1; i >= 0; i--) {
+            if (compactLayout.matches) break;
             renderFrame(i, basePage);
             await sleep(frameDelay);
         }
@@ -273,11 +356,175 @@ async function flip(direction) {
     isAnimating = false;
 }
 
+function updateBookmarks() {
+    bookmarks.forEach(button => {
+        const active = Number(button.dataset.page) === currentPage;
+        button.classList.toggle("is-active", active);
+
+        if (active) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+    });
+}
+
+async function goToPage(targetPage) {
+    if (isAnimating || !Number.isInteger(targetPage) || targetPage % 2 !== 0 ||
+        targetPage < 0 || targetPage >= pages.length) return;
+
+    if (compactLayout.matches) {
+        openCompactPage(targetPage);
+        return;
+    }
+    while (currentPage !== targetPage) {
+        if (compactLayout.matches) { openCompactPage(targetPage); break; }
+        await flip(targetPage > currentPage ? 1 : -1);
+    }
+}
+
+bookmarks.forEach(button => {
+    button.addEventListener("click", () => goToPage(Number(button.dataset.page)));
+});
+
+[leftPage, rightPage].forEach(page => {
+    page.addEventListener("click", event => {
+        const button = event.target.closest(".page-link[data-page]");
+        if (button) goToPage(Number(button.dataset.page));
+    });
+});
+
 next.addEventListener("click", () => flip(1));
 prev.addEventListener("click", () => flip(-1));
 document.addEventListener("keydown", event => {
-    if (event.key === "ArrowRight"){flip(1);}
-    if (event.key === "ArrowLeft"){flip(-1);}
+    if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest?.("#skill-note, input, textarea, select")) return;
+    if (event.key === "ArrowRight") { event.preventDefault(); flip(1); }
+    if (event.key === "ArrowLeft") { event.preventDefault(); flip(-1); }
 });
 
+let readingTouch = null;
+readingScroll.addEventListener("touchstart", event => {
+    if (!compactLayout.matches || event.touches.length !== 1 || event.target.closest("button, a") || document.getElementById("skill-note").classList.contains("is-open")) { readingTouch = null; return; }
+    const t = event.touches[0];
+    readingTouch = { x: t.clientX, y: t.clientY };
+}, { passive: true });
+readingScroll.addEventListener("touchcancel", () => { readingTouch = null; }, { passive: true });
+readingScroll.addEventListener("touchend", event => {
+    if (!readingTouch || !event.changedTouches.length) return;
+    const t = event.changedTouches[0], dx = t.clientX - readingTouch.x, dy = t.clientY - readingTouch.y;
+    readingTouch = null;
+    if (Math.abs(dx) > 65 && Math.abs(dx) > 1.6 * Math.abs(dy)) flip(dx < 0 ? 1 : -1);
+}, { passive: true });
+
 renderPages();
+
+const skillData = {
+    "nemor-roots": {
+        "hero": "Nemor",
+        "title": "Коріння варти",
+        "type": "Активна здібність",
+        "description": "Обери ворожого юніта в межах двох клітинок. Коріння сковує його: до кінця його наступного ходу він не може переміщатися, але може атакувати."
+    },
+    "nemor-grove": {
+        "hero": "Nemor",
+        "title": "Поклик гаю",
+        "type": "Активна здібність",
+        "description": "Призиває лісового вартового зі світу Немора на вільну сусідню лісову клітинку. Вартовий стає підконтрольним Немору юнітом."
+    },
+    "nemor-canopy": {
+        "hero": "Nemor",
+        "title": "Захист крони",
+        "type": "Пасивна здібність",
+        "description": "Немор отримує менше шкоди від атак, коли перебуває на лісовій клітинці. Союзники на сусідніх із ним лісових клітинках також отримують цей захист."
+    },
+    "rick-rush": {
+        "hero": "Rick",
+        "title": "Королівський наскок",
+        "type": "Активна здібність",
+        "description": "Рік переміщується до двох клітинок вільним шляхом і завдає удару сусідньому ворогові. Дозволяє швидко прорватися до цілі."
+    },
+    "rick-raid": {
+        "hero": "Rick",
+        "title": "Наліт зграї",
+        "type": "Активна здібність",
+        "description": "Рік призиває розбійника зі свого королівства на вільну сусідню клітинку. Новий приспішник може переміщуватися, але атакує лише з наступного ходу."
+    },
+    "rick-loot": {
+        "hero": "Rick",
+        "title": "Здобич переможця",
+        "type": "Пасивна здібність",
+        "description": "Коли Рік або його приспішник долає ворога на сусідній із Ріком клітинці, Рік отримує одну додаткову клітинку переміщення цього ходу. Спрацьовує не частіше одного разу за хід."
+    },
+    "exul-anvil": {
+        "hero": "Exul",
+        "title": "Удар ковадла",
+        "type": "Активна здібність",
+        "description": "Ексул обрушує булаву на сусіднього ворога та відштовхує його на одну клітинку, якщо позаду є вільне місце. Якщо шлях перекритий, ворог залишається на місці."
+    },
+    "exul-dread": {
+        "hero": "Exul",
+        "title": "Виклик кошмару",
+        "type": "Активна здібність",
+        "description": "До кінця наступного ходу сусідні вороги, які атакують і можуть дістати Ексула, повинні обирати його своєю ціллю."
+    },
+    "exul-unyielding": {
+        "hero": "Exul",
+        "title": "Незламний",
+        "type": "Пасивна здібність",
+        "description": "Ексул не піддається примусовому переміщенню. Коли його здоров’я падає нижче половини, він отримує менше шкоди від ворожих атак."
+    },
+    "orzeyn-cleave": {
+        "hero": "Orzeyn",
+        "title": "Розсікання",
+        "type": "Активна здібність",
+        "description": "Орзейн завдає удару величезним мечем уздовж одного напрямку, вражаючи ворогів на двох послідовних клітинках перед собою."
+    },
+    "orzeyn-mend": {
+        "hero": "Orzeyn",
+        "title": "Зрощення лат",
+        "type": "Активна здібність",
+        "description": "Живі обладунки стягують пошкоджені ділянки, відновлюючи частину здоров’я Орзейна. Здібність витрачає його дію цього ходу."
+    },
+    "orzeyn-adapt": {
+        "hero": "Orzeyn",
+        "title": "Адаптація",
+        "type": "Пасивна здібність",
+        "description": "Якщо Орзейн отримує повторний удар від того самого ворога протягом одного ходу, живі лати послаблюють шкоду від цього удару. На початку нового ходу адаптація скидається."
+    }
+};
+
+const skillNote = document.getElementById("skill-note");
+let activeSkillButton = null;
+function closeSkillNote(restoreFocus = false) {
+    skillNote.classList.remove("is-open");
+    skillNote.setAttribute("aria-hidden", "true");
+    skillNote.inert = true;
+    if (activeSkillButton) {
+        activeSkillButton.setAttribute("aria-expanded", "false");
+        if (restoreFocus && activeSkillButton.isConnected) activeSkillButton.focus();
+    }
+    activeSkillButton = null;
+}
+function openSkillNote(button) {
+    const key = button.dataset.skill;
+    const skill = skillData[key];
+    if (!skill || isAnimating) return;
+    if (activeSkillButton === button) { closeSkillNote(); return; }
+    closeSkillNote();
+    activeSkillButton = button;
+    button.setAttribute("aria-expanded", "true");
+    document.getElementById("skill-note-icon").src = `res/skills/${key}.png`;
+    document.getElementById("skill-note-hero").textContent = skill.hero;
+    document.getElementById("skill-note-type").textContent = skill.type;
+    document.getElementById("skill-note-title").textContent = skill.title;
+    document.getElementById("skill-note-description").textContent = skill.description;
+    skillNote.inert = false;
+    skillNote.setAttribute("aria-hidden", "false");
+    skillNote.classList.add("is-open");
+}
+document.addEventListener("click", event => {
+    const button = event.target.closest(".skill-button[data-skill]");
+    if (button && button.closest(".page")) { openSkillNote(button); return; }
+    if (!skillNote.contains(event.target)) closeSkillNote();
+});
+skillNote.querySelector(".skill-note-close").addEventListener("click", () => closeSkillNote(true));
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && activeSkillButton) closeSkillNote(true);
+});
