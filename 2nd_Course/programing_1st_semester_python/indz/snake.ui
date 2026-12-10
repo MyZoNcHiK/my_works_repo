@@ -1,0 +1,382 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+  <class>SnakeWindow</class>
+  <widget class="QWidget" name="SnakeWindow">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>1120</width>
+        <height>820</height>
+      </rect>
+    </property>
+    <property name="minimumSize">
+      <size>
+        <width>900</width>
+        <height>540</height>
+      </size>
+    </property>
+    <property name="windowTitle">
+      <string>Змійка</string>
+    </property>
+    <property name="styleSheet">
+      <string notr="true">QWidget { background: #191919; color: #eeeeee; font-family: Arial; font-size: 14px; }
+QLabel { background: transparent; color: #eeeeee; }
+QLabel#title { font-size: 29px; font-weight: bold; }
+QLabel#score_label, QLabel#record_label { font-size: 18px; font-weight: bold; }
+QFrame#playContainer { background: #141414; border: 1px solid #393939; }
+QFrame#boardHost { background: transparent; border: none; }
+QPushButton, QComboBox { background: #292929; color: #eeeeee; border: 1px solid #484848; border-radius: 5px; padding: 9px 12px; }
+QPushButton:hover, QComboBox:hover { background: #363636; border-color: #888888; }
+QPushButton:disabled { color: #727272; border-color: #343434; }
+QPushButton#start_button { background: #eeeeee; border-color: #eeeeee; color: #161616; font-weight: bold; }
+QPushButton#start_button:hover { background: #cccccc; }
+QComboBox { combobox-popup: 0; padding-right: 28px; }
+QComboBox::drop-down { width: 24px; border: 0; background: #292929; }
+QComboBox QAbstractItemView { background: #292929; color: #eeeeee; border: 1px solid #555555; outline: 0; padding: 0; selection-background-color: #eeeeee; selection-color: #171717; }
+QComboBox QAbstractItemView::item { min-height: 28px; padding: 4px 8px; }
+QMenu { background: #292929; color: #eeeeee; border: 1px solid #555555; padding: 4px; }
+QMenu::item { padding: 8px 24px 8px 8px; }
+QMenu::item:selected { background: #444444; color: #ffffff; }
+QMenu::separator { height: 1px; background: #555555; margin: 4px 8px; }
+QMenu::indicator { width: 12px; height: 12px; }
+QToolTip { background: #292929; color: #eeeeee; border: 1px solid #555555; }
+QLabel#subtitle, QLabel#hint { color: #aaaaaa; font-size: 12px; }
+QPushButton#portal_symbol { background: #222222; border: 1px solid #353535; border-radius: 5px; padding: 0; }
+QPushButton#portal_symbol:hover { background: #303030; border-color: #777777; }
+QPushButton#portal_symbol:checked { background: #353535; border: 1px solid #b9a0ef; }
+QPushButton#arrows_symbol { background: #222222; border: 1px solid #353535; border-radius: 5px; padding: 0; }
+QPushButton#arrows_symbol:hover { background: #303030; border-color: #777777; }
+QPushButton#arrows_symbol:checked { background: #353535; border: 1px solid #79cbb2; }
+QPushButton#gold_symbol { background: #222222; border: 1px solid #353535; border-radius: 5px; padding: 0; }
+QPushButton#gold_symbol:hover { background: #303030; border-color: #777777; }
+QPushButton#gold_symbol:checked { background: #353535; border: 1px solid #f1cf65; }
+QPushButton#ice_symbol { background: #222222; border: 1px solid #353535; border-radius: 5px; padding: 0; }
+QPushButton#ice_symbol:hover { background: #303030; border-color: #777777; }
+QPushButton#ice_symbol:checked { background: #353535; border: 1px solid #76b9df; }</string>
+    </property>
+    <layout class="QVBoxLayout" name="mainLayout" stretch="0,1,0,0">
+      <property name="spacing">
+        <number>12</number>
+      </property>
+      <property name="leftMargin">
+        <number>20</number>
+      </property>
+      <property name="rightMargin">
+        <number>20</number>
+      </property>
+      <property name="topMargin">
+        <number>16</number>
+      </property>
+      <property name="bottomMargin">
+        <number>16</number>
+      </property>
+      <item>
+        <layout class="QHBoxLayout" name="headerLayout">
+          <item>
+            <layout class="QVBoxLayout" name="titleLayout">
+              <property name="spacing">
+                <number>3</number>
+              </property>
+              <item>
+                <widget class="QLabel" name="title">
+                  <property name="text">
+                    <string>ЗМІЙКА</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QLabel" name="subtitle">
+                  <property name="text">
+                    <string>Класична гра</string>
+                  </property>
+                </widget>
+              </item>
+            </layout>
+          </item>
+          <item>
+            <spacer name="headerSpacer">
+              <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+                <size>
+                  <width>40</width>
+                  <height>20</height>
+                </size>
+              </property>
+            </spacer>
+          </item>
+          <item>
+            <widget class="QLabel" name="score_label">
+              <property name="text">
+                <string>Очки: 0</string>
+              </property>
+            </widget>
+          </item>
+          <item>
+            <widget class="QLabel" name="record_label">
+              <property name="text">
+                <string>Рекорд: 0</string>
+              </property>
+            </widget>
+          </item>
+        </layout>
+      </item>
+      <item>
+        <widget class="QFrame" name="playContainer">
+          <layout class="QHBoxLayout" name="playLayout">
+            <property name="bottomMargin">
+              <number>8</number>
+            </property>
+            <property name="topMargin">
+              <number>8</number>
+            </property>
+            <property name="rightMargin">
+              <number>8</number>
+            </property>
+            <property name="leftMargin">
+              <number>8</number>
+            </property>
+            <property name="spacing">
+              <number>0</number>
+            </property>
+            <item>
+              <widget class="QFrame" name="boardHost">
+                <layout class="QVBoxLayout" name="boardLayout">
+                  <property name="leftMargin">
+                    <number>0</number>
+                  </property>
+                  <property name="rightMargin">
+                    <number>0</number>
+                  </property>
+                  <property name="topMargin">
+                    <number>0</number>
+                  </property>
+                  <property name="bottomMargin">
+                    <number>0</number>
+                  </property>
+                </layout>
+              </widget>
+            </item>
+          </layout>
+        </widget>
+      </item>
+      <item>
+        <layout class="QHBoxLayout" name="controls">
+          <property name="spacing">
+            <number>9</number>
+          </property>
+          <item>
+            <widget class="QLabel" name="speedLabel">
+              <property name="text">
+                <string>Швидкість:</string>
+              </property>
+            </widget>
+          </item>
+          <item>
+            <widget class="QComboBox" name="speed">
+              <property name="minimumSize">
+                <size>
+                  <width>148</width>
+                  <height>0</height>
+                </size>
+              </property>
+              <item>
+                <property name="text">
+                  <string>Повільна</string>
+                </property>
+              </item>
+              <item>
+                <property name="text">
+                  <string>Стандартна</string>
+                </property>
+              </item>
+              <item>
+                <property name="text">
+                  <string>Прискорена</string>
+                </property>
+              </item>
+            </widget>
+          </item>
+          <item>
+            <widget class="QPushButton" name="color_button">
+              <property name="text">
+                <string>Колір змійки</string>
+              </property>
+              <property name="iconSize">
+                <size>
+                  <width>22</width>
+                  <height>22</height>
+                </size>
+              </property>
+            </widget>
+          </item>
+          <item>
+            <widget class="QPushButton" name="portal_symbol">
+              <property name="toolTip">
+                <string>Портали</string>
+              </property>
+              <property name="accessibleName">
+                <string>Портали</string>
+              </property>
+              <property name="minimumSize">
+                <size>
+                  <width>44</width>
+                  <height>44</height>
+                </size>
+              </property>
+              <property name="maximumSize">
+                <size>
+                  <width>44</width>
+                  <height>44</height>
+                </size>
+              </property>
+              <property name="checkable">
+                <bool>true</bool>
+              </property>
+              <property name="checked">
+                <bool>false</bool>
+              </property>
+            </widget>
+          </item>
+          <item>
+            <widget class="QPushButton" name="arrows_symbol">
+              <property name="toolTip">
+                <string>Потоки</string>
+              </property>
+              <property name="accessibleName">
+                <string>Потоки</string>
+              </property>
+              <property name="minimumSize">
+                <size>
+                  <width>44</width>
+                  <height>44</height>
+                </size>
+              </property>
+              <property name="maximumSize">
+                <size>
+                  <width>44</width>
+                  <height>44</height>
+                </size>
+              </property>
+              <property name="checkable">
+                <bool>true</bool>
+              </property>
+              <property name="checked">
+                <bool>false</bool>
+              </property>
+            </widget>
+          </item>
+          <item>
+            <widget class="QPushButton" name="gold_symbol">
+              <property name="toolTip">
+                <string>Золота їжа</string>
+              </property>
+              <property name="accessibleName">
+                <string>Золота їжа</string>
+              </property>
+              <property name="minimumSize">
+                <size>
+                  <width>44</width>
+                  <height>44</height>
+                </size>
+              </property>
+              <property name="maximumSize">
+                <size>
+                  <width>44</width>
+                  <height>44</height>
+                </size>
+              </property>
+              <property name="checkable">
+                <bool>true</bool>
+              </property>
+              <property name="checked">
+                <bool>false</bool>
+              </property>
+            </widget>
+          </item>
+          <item>
+            <widget class="QPushButton" name="ice_symbol">
+              <property name="toolTip">
+                <string>Лід</string>
+              </property>
+              <property name="accessibleName">
+                <string>Лід</string>
+              </property>
+              <property name="minimumSize">
+                <size>
+                  <width>44</width>
+                  <height>44</height>
+                </size>
+              </property>
+              <property name="maximumSize">
+                <size>
+                  <width>44</width>
+                  <height>44</height>
+                </size>
+              </property>
+              <property name="checkable">
+                <bool>true</bool>
+              </property>
+              <property name="checked">
+                <bool>false</bool>
+              </property>
+            </widget>
+          </item>
+          <item>
+            <spacer name="controlSpacer">
+              <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+                <size>
+                  <width>10</width>
+                  <height>20</height>
+                </size>
+              </property>
+            </spacer>
+          </item>
+          <item>
+            <widget class="QPushButton" name="start_button">
+              <property name="minimumSize">
+                <size>
+                  <width>106</width>
+                  <height>0</height>
+                </size>
+              </property>
+              <property name="text">
+                <string>Почати</string>
+              </property>
+            </widget>
+          </item>
+          <item>
+            <widget class="QPushButton" name="pause_button">
+              <property name="minimumSize">
+                <size>
+                  <width>112</width>
+                  <height>0</height>
+                </size>
+              </property>
+              <property name="text">
+                <string>Пауза</string>
+              </property>
+            </widget>
+          </item>
+        </layout>
+      </item>
+      <item>
+        <widget class="QLabel" name="hint">
+          <property name="text">
+            <string>Стрілки / WASD — рух  ·  Назарук Максим | 10.12.2026</string>
+          </property>
+          <property name="wordWrap">
+            <bool>true</bool>
+          </property>
+        </widget>
+      </item>
+    </layout>
+  </widget>
+  <resources />
+  <connections />
+</ui>

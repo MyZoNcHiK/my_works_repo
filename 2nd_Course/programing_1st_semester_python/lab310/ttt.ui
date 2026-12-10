@@ -1,0 +1,453 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+  <class>MainWindow</class>
+  <widget class="QMainWindow" name="MainWindow">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>920</width>
+        <height>700</height>
+      </rect>
+    </property>
+    <property name="minimumSize">
+      <size>
+        <width>760</width>
+        <height>650</height>
+      </size>
+    </property>
+    <property name="windowTitle">
+      <string>Камінь — ножиці — папір</string>
+    </property>
+    <property name="styleSheet">
+      <string>QMainWindow,QWidget#centralwidget {background:#171616;} QLabel,QPushButton {font-family:Arial;font-size:15px;color:#f1eeee;} QFrame {background:#242020;border:1px solid #403333;border-radius:12px;} QLabel#heading {font-size:28px;font-weight:bold;color:#ff5555;} QLabel#scoreLabel {font-size:38px;font-weight:bold;color:#ff5555;} QLabel#label_2 {font-size:22px;font-weight:bold;color:#ff7777;} QLabel#roundLabel,QLabel#streakLabel,QLabel#drawLabel,QLabel#authorLabel {color:#c6bcbc;} QPushButton {background:#302626;border:1px solid #614040;border-radius:8px;padding:9px;} QPushButton:hover {background:#502828;border-color:#ff5555;} QPushButton:pressed,QPushButton:checked {background:#a82e35;} QPushButton#resetButton {background:#ad333a;} QLabel#playerImage,QLabel#label,QLabel#resultImage {background:#171616;border:1px solid #453333;border-radius:10px;font-size:30px;color:#a78b8b;}</string>
+    </property>
+    <widget class="QWidget" name="centralwidget">
+      <layout class="QVBoxLayout" name="mainLayout">
+        <property name="spacing">
+          <number>12</number>
+        </property>
+        <property name="leftMargin">
+          <number>18</number>
+        </property>
+        <property name="rightMargin">
+          <number>18</number>
+        </property>
+        <property name="topMargin">
+          <number>18</number>
+        </property>
+        <property name="bottomMargin">
+          <number>18</number>
+        </property>
+        <item>
+          <widget class="QFrame" name="header">
+            <layout class="QHBoxLayout" name="headerLayout">
+              <property name="spacing">
+                <number>12</number>
+              </property>
+              <item>
+                <layout class="QVBoxLayout" name="headText">
+                  <property name="spacing">
+                    <number>12</number>
+                  </property>
+                  <item>
+                    <widget class="QLabel" name="heading">
+                      <property name="text">
+                        <string>Камінь · ножиці · папір</string>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QLabel" name="subtitle">
+                      <property name="text">
+                        <string>Зіграйте проти комп’ютера та встановіть рекорд.</string>
+                      </property>
+                    </widget>
+                  </item>
+                </layout>
+              </item>
+              <item>
+                <widget class="QLabel" name="roundLabel">
+                  <property name="text">
+                    <string>Зіграно партій: 0</string>
+                  </property>
+                  <property name="alignment">
+                    <set>Qt::AlignCenter</set>
+                  </property>
+                </widget>
+              </item>
+            </layout>
+          </widget>
+        </item>
+        <item>
+          <widget class="QFrame" name="arena">
+            <layout class="QHBoxLayout" name="arenaLayout">
+              <property name="spacing">
+                <number>12</number>
+              </property>
+              <item>
+                <layout class="QVBoxLayout" name="playerLayout">
+                  <property name="spacing">
+                    <number>12</number>
+                  </property>
+                  <item>
+                    <widget class="QLabel" name="playerTitle">
+                      <property name="text">
+                        <string>ВИ</string>
+                      </property>
+                      <property name="alignment">
+                        <set>Qt::AlignCenter</set>
+                      </property>
+                    </widget>
+                  </item>
+                  <item alignment="Qt::AlignHCenter">
+                    <widget class="QLabel" name="playerImage">
+                      <property name="text">
+                        <string>—</string>
+                      </property>
+                      <property name="alignment">
+                        <set>Qt::AlignCenter</set>
+                      </property>
+                      <property name="minimumSize">
+                        <size>
+                          <width>180</width>
+                          <height>180</height>
+                        </size>
+                      </property>
+                      <property name="maximumSize">
+                        <size>
+                          <width>180</width>
+                          <height>180</height>
+                        </size>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QLabel" name="playerChoice">
+                      <property name="text">
+                        <string>Очікування</string>
+                      </property>
+                      <property name="alignment">
+                        <set>Qt::AlignCenter</set>
+                      </property>
+                    </widget>
+                  </item>
+                </layout>
+              </item>
+              <item>
+                <layout class="QVBoxLayout" name="scoreLayout">
+                  <property name="spacing">
+                    <number>12</number>
+                  </property>
+                  <item>
+                    <widget class="QLabel" name="scoreTitle">
+                      <property name="text">
+                        <string>РАХУНОК</string>
+                      </property>
+                      <property name="alignment">
+                        <set>Qt::AlignCenter</set>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QLabel" name="scoreLabel">
+                      <property name="text">
+                        <string>0 : 0</string>
+                      </property>
+                      <property name="alignment">
+                        <set>Qt::AlignCenter</set>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QLabel" name="drawLabel">
+                      <property name="text">
+                        <string>Нічиї: 0</string>
+                      </property>
+                      <property name="alignment">
+                        <set>Qt::AlignCenter</set>
+                      </property>
+                    </widget>
+                  </item>
+                </layout>
+              </item>
+              <item>
+                <layout class="QVBoxLayout" name="computerLayout">
+                  <property name="spacing">
+                    <number>12</number>
+                  </property>
+                  <item>
+                    <widget class="QLabel" name="computerTitle">
+                      <property name="text">
+                        <string>КОМП’ЮТЕР</string>
+                      </property>
+                      <property name="alignment">
+                        <set>Qt::AlignCenter</set>
+                      </property>
+                    </widget>
+                  </item>
+                  <item alignment="Qt::AlignHCenter">
+                    <widget class="QLabel" name="label">
+                      <property name="text">
+                        <string>—</string>
+                      </property>
+                      <property name="alignment">
+                        <set>Qt::AlignCenter</set>
+                      </property>
+                      <property name="minimumSize">
+                        <size>
+                          <width>180</width>
+                          <height>180</height>
+                        </size>
+                      </property>
+                      <property name="maximumSize">
+                        <size>
+                          <width>180</width>
+                          <height>180</height>
+                        </size>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QLabel" name="computerChoice">
+                      <property name="text">
+                        <string>Очікування</string>
+                      </property>
+                      <property name="alignment">
+                        <set>Qt::AlignCenter</set>
+                      </property>
+                    </widget>
+                  </item>
+                </layout>
+              </item>
+            </layout>
+          </widget>
+        </item>
+        <item>
+          <widget class="QFrame" name="result">
+            <layout class="QHBoxLayout" name="resultLayout">
+              <property name="spacing">
+                <number>12</number>
+              </property>
+              <item>
+                <widget class="QLabel" name="resultImage">
+                  <property name="text">
+                    <string>—</string>
+                  </property>
+                  <property name="alignment">
+                    <set>Qt::AlignCenter</set>
+                  </property>
+                  <property name="minimumSize">
+                    <size>
+                      <width>85</width>
+                      <height>85</height>
+                    </size>
+                  </property>
+                  <property name="maximumSize">
+                    <size>
+                      <width>85</width>
+                      <height>85</height>
+                    </size>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <layout class="QVBoxLayout" name="resultText">
+                  <property name="spacing">
+                    <number>12</number>
+                  </property>
+                  <item>
+                    <widget class="QLabel" name="label_2">
+                      <property name="text">
+                        <string>Оберіть фігуру</string>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QLabel" name="streakLabel">
+                      <property name="text">
+                        <string>Серія перемог: 0 | Рекорд: 0</string>
+                      </property>
+                    </widget>
+                  </item>
+                </layout>
+              </item>
+            </layout>
+          </widget>
+        </item>
+        <item>
+          <widget class="QFrame" name="choices">
+            <layout class="QHBoxLayout" name="choicesLayout">
+              <property name="spacing">
+                <number>12</number>
+              </property>
+              <item>
+                <layout class="QVBoxLayout" name="choiceLayout1">
+                  <property name="spacing">
+                    <number>12</number>
+                  </property>
+                  <item alignment="Qt::AlignHCenter">
+                    <widget class="QPushButton" name="pushButton_1">
+                      <property name="text">
+                        <string />
+                      </property>
+                      <property name="minimumSize">
+                        <size>
+                          <width>100</width>
+                          <height>100</height>
+                        </size>
+                      </property>
+                      <property name="maximumSize">
+                        <size>
+                          <width>100</width>
+                          <height>100</height>
+                        </size>
+                      </property>
+                      <property name="toolTip">
+                        <string>Камінь</string>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QLabel" name="choiceCaption1">
+                      <property name="text">
+                        <string>Камінь</string>
+                      </property>
+                      <property name="alignment">
+                        <set>Qt::AlignCenter</set>
+                      </property>
+                    </widget>
+                  </item>
+                </layout>
+              </item>
+              <item>
+                <layout class="QVBoxLayout" name="choiceLayout2">
+                  <property name="spacing">
+                    <number>12</number>
+                  </property>
+                  <item alignment="Qt::AlignHCenter">
+                    <widget class="QPushButton" name="pushButton_2">
+                      <property name="text">
+                        <string />
+                      </property>
+                      <property name="minimumSize">
+                        <size>
+                          <width>100</width>
+                          <height>100</height>
+                        </size>
+                      </property>
+                      <property name="maximumSize">
+                        <size>
+                          <width>100</width>
+                          <height>100</height>
+                        </size>
+                      </property>
+                      <property name="toolTip">
+                        <string>Ножиці</string>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QLabel" name="choiceCaption2">
+                      <property name="text">
+                        <string>Ножиці</string>
+                      </property>
+                      <property name="alignment">
+                        <set>Qt::AlignCenter</set>
+                      </property>
+                    </widget>
+                  </item>
+                </layout>
+              </item>
+              <item>
+                <layout class="QVBoxLayout" name="choiceLayout3">
+                  <property name="spacing">
+                    <number>12</number>
+                  </property>
+                  <item alignment="Qt::AlignHCenter">
+                    <widget class="QPushButton" name="pushButton_3">
+                      <property name="text">
+                        <string />
+                      </property>
+                      <property name="minimumSize">
+                        <size>
+                          <width>100</width>
+                          <height>100</height>
+                        </size>
+                      </property>
+                      <property name="maximumSize">
+                        <size>
+                          <width>100</width>
+                          <height>100</height>
+                        </size>
+                      </property>
+                      <property name="toolTip">
+                        <string>Папір</string>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QLabel" name="choiceCaption3">
+                      <property name="text">
+                        <string>Папір</string>
+                      </property>
+                      <property name="alignment">
+                        <set>Qt::AlignCenter</set>
+                      </property>
+                    </widget>
+                  </item>
+                </layout>
+              </item>
+            </layout>
+          </widget>
+        </item>
+        <item>
+          <layout class="QHBoxLayout" name="footer">
+            <property name="spacing">
+              <number>12</number>
+            </property>
+            <item>
+              <widget class="QPushButton" name="authorButton">
+                <property name="text">
+                  <string>Про автора</string>
+                </property>
+                <property name="checkable">
+                  <bool>true</bool>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <widget class="QLabel" name="authorLabel">
+                <property name="text">
+                  <string>Назарук Максим | 08.12.2026</string>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <spacer name="footerSpacer">
+                <property name="orientation">
+                  <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint">
+                  <size>
+                    <width>40</width>
+                    <height>20</height>
+                  </size>
+                </property>
+              </spacer>
+            </item>
+            <item>
+              <widget class="QPushButton" name="resetButton">
+                <property name="text">
+                  <string>Нова гра</string>
+                </property>
+              </widget>
+            </item>
+          </layout>
+        </item>
+      </layout>
+    </widget>
+  </widget>
+  <resources />
+  <connections />
+</ui>
